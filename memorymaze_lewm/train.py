@@ -115,6 +115,12 @@ def train(config_path,splits_path,run_dir,pretrained_dir=None,resume=False,model
         return run/'checkpoints/best.pt'
     target_update=min(cfg['updates'],stop_after) if stop_after is not None else cfg['updates']
     if target_update<=step:raise ValueError('stop_after must exceed restored update')
+    if not resume:
+        sync=getattr(model,'sync_teacher_from_student',None)
+        if sync is not None:sync()
+        # Added module initialization must not shift common dropout/SIGReg RNG.
+        torch.manual_seed(cfg['seed'])
+        if device=='cuda':torch.cuda.manual_seed_all(cfg['seed'])
     model.to(device)
     optimizer=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'],weight_decay=cfg['weight_decay'])
     regularizer=SIGReg(num_proj=cfg['sigreg_projections']).to(device)
@@ -124,7 +130,8 @@ def train(config_path,splits_path,run_dir,pretrained_dir=None,resume=False,model
         if device=='cuda' and checkpoint.get('cuda_rng') is not None:torch.cuda.set_rng_state_all(checkpoint['cuda_rng'])
     before={k:v.detach().cpu().clone() for k,v in model.state_dict().items() if v.is_floating_point() and not k.endswith(('running_mean','running_var'))}
     metadata={'config':cfg,'initialization':provenance,'action_stats':stats,'torch':torch.__version__,
-              'device':device,'parameter_count':sum(p.numel() for p in model.parameters()),'signature':signature,
+              'device':device,'parameter_count':sum(p.numel() for p in model.parameters()),
+              'trainable_parameter_count':sum(p.numel() for p in model.parameters() if p.requires_grad),'signature':signature,
               'pretrained_weights_hash':sha256(Path(pretrained_dir)/'weights.pt') if pretrained_dir else None}
     if not resume:
         write_json(run/'config.json',metadata);write_json(run/'splits.json',read_json(splits_path))
@@ -161,12 +168,19 @@ def train(config_path,splits_path,run_dir,pretrained_dir=None,resume=False,model
             for group in optimizer.param_groups:group['lr']=cfg['learning_rate']*scale
             optimizer.zero_grad(set_to_none=True)
             total,mse,reg,std=loss_values(model,pixels,actions,regularizer,cfg['sigreg_weight'])
+            auxiliary=getattr(model,'auxiliary_loss',None);aux_logs={}
+            if auxiliary is not None:
+                aux,aux_logs=auxiliary(pixels,step)
+                total=total+aux
             if not torch.isfinite(total):raise FloatingPointError('Nonfinite training loss')
             total.backward()
             if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):raise FloatingPointError('Nonfinite gradient')
-            optimizer.step();step+=1
+            optimizer.step()
+            after=getattr(model,'after_optimizer_step',None)
+            if after is not None:after()
+            step+=1
             row={'update':step,'loss':float(total.detach()),'prediction_mse':float(mse.detach()),'sigreg':float(reg.detach()),
-                 'latent_std':float(std),'seconds':time.perf_counter()-begin,'lr':optimizer.param_groups[0]['lr']}
+                 'latent_std':float(std),'seconds':time.perf_counter()-begin,'lr':optimizer.param_groups[0]['lr'],**aux_logs}
             if step%cfg['validate_every']==0 or step==target_update:
                 model.eval();values=[]
                 # Keep validation RNG consumption from changing subsequent training.

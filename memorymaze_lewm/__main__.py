@@ -67,7 +67,12 @@ def main():
         keys=['model','model_config','config','action_stats','initialization','update']
         out=Path(args.out);out.parent.mkdir(parents=True,exist_ok=True)
         if out.exists():raise FileExistsError(out)
-        save_checkpoint(out,{k:checkpoint[k] for k in keys});print(out)
+        exported={k:checkpoint[k] for k in keys}
+        if checkpoint['model_config'].get('_model_factory','').startswith('memorymaze_lewm.spatial_dense:'):
+            from .model import create_model
+            model=create_model(checkpoint['model_config']);model.load_state_dict(checkpoint['model'],strict=True)
+            exported['model'],exported['model_config']=model.inference_state(checkpoint['model_config'])
+        save_checkpoint(out,exported);print(out)
 
 
 if __name__=='__main__':main()
