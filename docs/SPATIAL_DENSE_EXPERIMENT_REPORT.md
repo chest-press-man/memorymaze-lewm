@@ -1,6 +1,6 @@
 # LeWM 공간 표현 개선 실험 보고서
 
-기준일: 2026-11-28. **현재 상태: 구현·로컬 검증 완료, GPU 사전 점검 완료. 본 10,000-update 비교 결과는 아직 없음.**
+기준일: 2026-11-28. **현재 상태: 구현·로컬 검증 완료, GPU 사전 점검 완료. 본 실험 Job 1559 실행 중, 10,000-update 비교 결과는 아직 없음.**
 
 ## 0. 목표
 
@@ -144,11 +144,22 @@ Model train/val은 500/100 episode다. Probe 후보 train/val/test 300/100/200 �
 
 ### 구현·사전 검증
 
-- 로컬 전체 검증: **32 passed, 1 skipped**. 생략된 1개는 이 worktree에 별도 배치되지 않은 기존 Cube/data 자산을 요구하는 기존 통합 검증이다. 이번 신규 resume 통합 검증은 별도로 실행해 통과했다.
+- 로컬 전체 검증: **34 passed, 1 skipped**. 생략된 1개는 이 worktree에 별도 배치되지 않은 기존 Cube/data 자산을 요구하는 기존 통합 검증이다. 이번 신규 resume 통합 검증은 별도로 실행해 통과했다.
 - 전용 신규 검증 5개: 구역 배치·초기 baseline 일치·mask 재현·Teacher/gradient·정확한 학습 재개·추론 저장/재로드 확인.
 - 서버 RTX 4000 Ada에서 신규 검증 5개 통과.
 - 서버 GPU 사전 점검 Job: 1558. 각 비교군 10 update 및 저장·재로드한 모델의 5-step 추론 검사 모두 통과. Job 정상 종료(4분 53초, exit 0).
 - 별도 코드 검토에서 실행을 막는 중요한 결함은 발견되지 않음. 이것이 본 학습 안정성이나 위치 성능을 보장하지는 않는다.
+
+### 실제 GPU 사전 점검 측정
+
+| 비교군 | 추가 update | Peak allocated GPU 메모리 | 학습 루프 시간(검증·저장 포함) | 초기 model-val MSE |
+|---|---|---|---|---|
+| Control | 10 | 2.655 GiB | 15.19초 | 0.03302500 |
+| A | 10 | 2.656 GiB | 15.14초 | 0.03302500 |
+| B | 10 | 2.906 GiB | 15.56초 | 0.03302500 |
+| C | 10 | 2.898 GiB | 15.98초 | 0.03302500 |
+
+네 군의 초기 model-val latent 표준편차도 0.86524265로 일치했다. 이는 동일 baseline에서 출발하고 fusion의 초기 동작이 보존됨을 확인하는 측정이다. 10-update 종료 loss·MSE로 방법의 성능을 비교하지 않는다. GPU 메모리는 PyTorch peak allocated이며 GPU 전체 점유량과 다르다. 전체 Job에는 데이터 통계 계산·모델 로드·검증·저장 시간이 추가된다.
 
 ### 본 비교
 
@@ -207,7 +218,7 @@ jobsubmit -p 4000ada -c 3 -m 20G -G 1 -t 1-00:00:00 \
   bash scripts/spatial_batch.sh full "$baseline_root" "$out_root/full"
 ```
 
-각 arm: `train/checkpoints/{best,last}.pt`, `train/training.jsonl`, `train/training_summary.json`, `inference.pt`, `latents/`, `probe/{probe.npz,metrics.json,predictions.npz}`, `observed_diagnostic/`. 전체 비교: `paired_comparison.json`. 데이터 checksum 검증은 새 `preflight/`에만 저장한다.
+각 arm: `train/checkpoints/{best,last}.pt`, `train/training.jsonl`, `train/training_summary.json`, `inference.pt`, `latents/`, `probe/{probe.npz,metrics.json,predictions.npz}`, `observed_diagnostic/`. 전체 비교: `paired_comparison.json`, `comparison.png`, 자동 생성 `report.md`. 네 군 10,000-update 완료와 평가 성공을 확인한 경우에만 최종 보고서를 생성한다. 데이터 checksum 검증은 새 `preflight/`에만 저장한다.
 
 ## 근거
 

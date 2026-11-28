@@ -276,4 +276,4 @@ MSE의 latent 축과 분산은 모델마다 달라질 수 있으므로 군 간 M
 - 공식 구현: https://github.com/facebookresearch/vjepa2
 - 공식 이미지 masking 설정: https://github.com/facebookresearch/vjepa2/blob/main/configs/train_2_1/vitl16/pretrain-256px-16f.yaml (`img_mask`)
 
-현재 문서는 검토용 계획이다. 실험 설정 확정·코드 구현·실험 실행은 이후 승인된 범위로 진행한다.
+현재 문서는 최초 검토안을 바탕으로 확정 사항을 반영한 실행 계획이다. 사용자 실행 지시 후 구현·검증과 GPU 사전 점검을 완료했고 본 실험 Job 1559를 실행 중이다. 세부 진행 및 결과는 `docs/SPATIAL_DENSE_EXPERIMENT_REPORT.md`에서 구분해 보고한다.

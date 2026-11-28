@@ -50,3 +50,33 @@ def test_batch_rejects_existing_root_before_work_or_log_overwrite(tmp_path):
     assert result.returncode==2
     assert log.read_text()=='preserve'
     assert not (tmp_path/'unexpected_work').exists()
+
+
+def test_final_report_refuses_incomplete_training(tmp_path):
+    import json
+    from scripts.spatial_compare import write_report
+    for arm in ['control','a','b','c']:
+        train=tmp_path/arm/'train';train.mkdir(parents=True)
+        (train/'training_summary.json').write_text(json.dumps({'completed':False,'updates':10}))
+    with pytest.raises(ValueError,match='10,000'):write_report(tmp_path,{})
+
+
+def test_final_report_contains_method_results_and_plot(tmp_path):
+    import json
+    from scripts.spatial_compare import write_report
+    for arm in ['control','a','b','c']:
+        for sub in ['train','probe','observed_diagnostic']:(tmp_path/arm/sub).mkdir(parents=True)
+        train=tmp_path/arm/'train'
+        (train/'training_summary.json').write_text(json.dumps({'completed':True,'updates':10000,
+            'eligible_std_floor':.1,'elapsed_seconds':20.,'peak_gpu_allocated_bytes':1024**3}))
+        (train/'training.jsonl').write_text(json.dumps({'update':10000,'validation_mse':.1,'validation_latent_std':1.})+'\n')
+        (tmp_path/arm/'probe/metrics.json').write_text(json.dumps({'model':{str(i):{'mean_l2':1.} for i in range(51)}}))
+        (tmp_path/arm/'observed_diagnostic/metrics.json').write_text(json.dumps({'test_mean_l2':.5}))
+    c={a:paired_summary(data(),data(-.5)) for a in ['a','b','c']}
+    write_report(tmp_path,c)
+    text=(tmp_path/'report.md').read_text()
+    assert all(f'## {i}.' in text for i in range(6))
+    assert '1.0000' in text and 'image[22]' in text
+    assert '네 군 10,000 추가 update·Probe·고정 평가 완료' in text
+    assert '10,000-update 비교 결과는 아직 없음' not in text
+    assert (tmp_path/'comparison.png').stat().st_size>1000
