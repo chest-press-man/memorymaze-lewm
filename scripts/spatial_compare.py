@@ -62,7 +62,7 @@ def write_report(root,comparisons):
         uncertainty='구간이 0을 포함해 방향의 불확실성이 남는다.' if lo<=0<=hi else '이 고정 cohort의 episode bootstrap 구간은 0을 포함하지 않는다.'
         interpretation.append(f"- {a.upper()}: {finding}({v['candidate_minus_control']:+.4f}). {uncertainty}")
     template=(Path(__file__).resolve().parents[1]/'docs/SPATIAL_DENSE_EXPERIMENT_REPORT.md').read_text()
-    begin=template.index('기준일:');end=template.index('## 0.')
+    begin=template.index('\n\n')+2;end=template.index('## 0.')
     template=template[:begin]+f"실험 시작일: 2026-11-28. 보고서 생성: {datetime.now(ZoneInfo('Asia/Seoul')).isoformat()}. **현재 상태: 네 군 10,000 추가 update·Probe·고정 평가 완료.**\n\n"+template[end:]
     start=template.index('### 본 비교');end=template.index('## 4.')
     section='### 본 비교\n\n'+'\n'.join(table)+'\n\n'+'\n'.join(paired)+"\n\n차이는 candidate−Control이며 음수가 개선이다. 단위는 grid cell의 상대 좌표 L2다. 시간은 학습 루프이며 데이터 준비·rollout·Probe 시간을 포함하지 않는다.\n\n![0–50-step 위치 오차](comparison.png)\n\n"

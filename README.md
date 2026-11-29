@@ -51,3 +51,7 @@ python -m memorymaze_lewm pretrained --out data/pretrained/cube
 - 평가: `build_adapter(checkpoint,device)`를 `--factory`로 연결. initial_latent→[D], rollout→[T,D]. 각 구간에서 memory 초기화.
 - 모델마다 같은 episode·step·선택 규칙으로 Probe 재학습. 다른 latent 축에 동일 Probe 가중치를 공유하지 않는다.
 - 수정·기여는 별도 브랜치와 PR. main 병합은 저장소 소유자가 통제한다.
+
+## V-JEPA 2.1 아이디어 적용 실험
+
+[구조·재실행·seed42 결과 보고서](docs/SPATIAL_DENSE_EXPERIMENT_REPORT.md). 기존 LeWM에 Spatial Pooling과 Dense 보조 학습을 분리 적용한 프로젝트 실험이다. 공식 V-JEPA 모델/가중치를 사용한 전체 재현이 아니다. Dense 단독 B가 수치상 우세했지만 단일 seed에서 확정적인 개선은 확인하지 못했다. 추가 seed 반복 결과는 별도 반영 예정이다.
