@@ -51,3 +51,10 @@ python -m memorymaze_lewm pretrained --out data/pretrained/cube
 - 평가: `build_adapter(checkpoint,device)`를 `--factory`로 연결. initial_latent→[D], rollout→[T,D]. 각 구간에서 memory 초기화.
 - 모델마다 같은 episode·step·선택 규칙으로 Probe 재학습. 다른 latent 축에 동일 Probe 가중치를 공유하지 않는다.
 - 수정·기여는 별도 브랜치와 PR. main 병합은 저장소 소유자가 통제한다.
+
+## HERA-inspired Anchor Memory 실험
+
+HERA-inspired Anchor Memory 모델의 구현과 동일 조건 Baseline 비교는
+[HERA 실험 요약](docs/HERA_EXPERIMENT_SUMMARY.md)을 참고하세요.
+학습·평가 실행 방법은 [학습 안내](docs/HERA_TRAINING.md)와
+[평가 안내](docs/HERA_EVALUATION.md)에 정리했습니다.

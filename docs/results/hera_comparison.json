@@ -1,0 +1,381 @@
+{
+  "status": "PASS",
+  "comparison": "HERA minus Baseline; negative means lower HERA position error",
+  "unit": "Memory Maze grid-cell coordinates, ego-relative",
+  "same_approved_segments": true,
+  "probe_train": 208,
+  "probe_val": 72,
+  "test": 156,
+  "rollout_steps": [
+    0,
+    50
+  ],
+  "step0": "observed initial latent, not a prediction",
+  "steps_1_to_50_mean_l2": {
+    "baseline": 2.7813137510178625,
+    "hera": 2.8899428338572006
+  },
+  "reference": "released Baseline 500-v2 metrics and protocol manifest",
+  "statistical_limit": "Aggregate published Baseline scores: no paired episode-level CI or significance test. Re-evaluate Baseline to obtain paired predictions if inferential statistics are needed.",
+  "model_init_limit": "Common public LeWM weights; HERA has additional parameters; identical optimizer updates are not identical compute cost.",
+  "steps": [
+    {
+      "step": 0,
+      "baseline_mean_l2": 1.9865105763167672,
+      "hera_mean_l2": 2.0755462019021107,
+      "hera_minus_baseline": 0.0890356255853435,
+      "improvement_percent": -4.4820111529648345
+    },
+    {
+      "step": 1,
+      "baseline_mean_l2": 1.8564973326247132,
+      "hera_mean_l2": 1.8697037988635026,
+      "hera_minus_baseline": 0.013206466238789405,
+      "improvement_percent": -0.71136467619472
+    },
+    {
+      "step": 2,
+      "baseline_mean_l2": 1.8510853061201857,
+      "hera_mean_l2": 1.887902641963028,
+      "hera_minus_baseline": 0.0368173358428423,
+      "improvement_percent": -1.9889594348307067
+    },
+    {
+      "step": 3,
+      "baseline_mean_l2": 1.9215646364972183,
+      "hera_mean_l2": 1.930659591277497,
+      "hera_minus_baseline": 0.009094954780278774,
+      "improvement_percent": -0.47330985424761907
+    },
+    {
+      "step": 4,
+      "baseline_mean_l2": 1.9652437712804196,
+      "hera_mean_l2": 1.989688142166262,
+      "hera_minus_baseline": 0.024444370885842392,
+      "improvement_percent": -1.2438340343862837
+    },
+    {
+      "step": 5,
+      "baseline_mean_l2": 2.034373490839162,
+      "hera_mean_l2": 2.05048438030072,
+      "hera_minus_baseline": 0.01611088946155803,
+      "improvement_percent": -0.7919337100146947
+    },
+    {
+      "step": 6,
+      "baseline_mean_l2": 2.087222351432954,
+      "hera_mean_l2": 2.0262291216507378,
+      "hera_minus_baseline": -0.06099322978221622,
+      "improvement_percent": 2.92222003757013
+    },
+    {
+      "step": 7,
+      "baseline_mean_l2": 2.147954230652487,
+      "hera_mean_l2": 2.087645735340799,
+      "hera_minus_baseline": -0.06030849531168769,
+      "improvement_percent": 2.807717895058113
+    },
+    {
+      "step": 8,
+      "baseline_mean_l2": 2.2171387287082345,
+      "hera_mean_l2": 2.1290917972568573,
+      "hera_minus_baseline": -0.08804693145137721,
+      "improvement_percent": 3.971196313127224
+    },
+    {
+      "step": 9,
+      "baseline_mean_l2": 2.200206760717031,
+      "hera_mean_l2": 2.1220219315059445,
+      "hera_minus_baseline": -0.07818482921108627,
+      "improvement_percent": 3.5535219056233793
+    },
+    {
+      "step": 10,
+      "baseline_mean_l2": 2.1313807789578383,
+      "hera_mean_l2": 2.146254346230617,
+      "hera_minus_baseline": 0.014873567272778665,
+      "improvement_percent": -0.6978371682628788
+    },
+    {
+      "step": 11,
+      "baseline_mean_l2": 2.0781501323839118,
+      "hera_mean_l2": 2.190393696814542,
+      "hera_minus_baseline": 0.1122435644306301,
+      "improvement_percent": -5.401128757808848
+    },
+    {
+      "step": 12,
+      "baseline_mean_l2": 2.0516112439257124,
+      "hera_mean_l2": 2.1497675381234322,
+      "hera_minus_baseline": 0.09815629419771987,
+      "improvement_percent": -4.784351542639238
+    },
+    {
+      "step": 13,
+      "baseline_mean_l2": 2.0304131922723028,
+      "hera_mean_l2": 2.015099948448615,
+      "hera_minus_baseline": -0.015313243823687817,
+      "improvement_percent": 0.7541934755925348
+    },
+    {
+      "step": 14,
+      "baseline_mean_l2": 2.0075162704228453,
+      "hera_mean_l2": 1.9572383094807544,
+      "hera_minus_baseline": -0.050277960942090916,
+      "improvement_percent": 2.5044858506427357
+    },
+    {
+      "step": 15,
+      "baseline_mean_l2": 2.019403950768558,
+      "hera_mean_l2": 1.9816521287079705,
+      "hera_minus_baseline": -0.03775182206058769,
+      "improvement_percent": 1.869453709161055
+    },
+    {
+      "step": 16,
+      "baseline_mean_l2": 2.046308227944396,
+      "hera_mean_l2": 1.9681838099532898,
+      "hera_minus_baseline": -0.07812441799110625,
+      "improvement_percent": 3.8178225999504276
+    },
+    {
+      "step": 17,
+      "baseline_mean_l2": 2.058526258309274,
+      "hera_mean_l2": 1.9490751174365142,
+      "hera_minus_baseline": -0.10945114087275987,
+      "improvement_percent": 5.316965981413091
+    },
+    {
+      "step": 18,
+      "baseline_mean_l2": 2.0987992477073467,
+      "hera_mean_l2": 1.9744077204576844,
+      "hera_minus_baseline": -0.12439152724966229,
+      "improvement_percent": 5.926794922646516
+    },
+    {
+      "step": 19,
+      "baseline_mean_l2": 2.1251910997689234,
+      "hera_mean_l2": 2.1008784644189826,
+      "hera_minus_baseline": -0.02431263534994077,
+      "improvement_percent": 1.1440211354444472
+    },
+    {
+      "step": 20,
+      "baseline_mean_l2": 2.148444423660163,
+      "hera_mean_l2": 2.174026289149616,
+      "hera_minus_baseline": 0.02558186548945285,
+      "improvement_percent": -1.1907157200683234
+    },
+    {
+      "step": 21,
+      "baseline_mean_l2": 2.172717619229453,
+      "hera_mean_l2": 2.2665900996930395,
+      "hera_minus_baseline": 0.09387248046358643,
+      "improvement_percent": -4.3205099287995825
+    },
+    {
+      "step": 22,
+      "baseline_mean_l2": 2.243333761015582,
+      "hera_mean_l2": 2.3365433388266634,
+      "hera_minus_baseline": 0.09320957781108152,
+      "improvement_percent": -4.15495809989881
+    },
+    {
+      "step": 23,
+      "baseline_mean_l2": 2.267385053888499,
+      "hera_mean_l2": 2.441396371030886,
+      "hera_minus_baseline": 0.17401131714238716,
+      "improvement_percent": -7.67453754023662
+    },
+    {
+      "step": 24,
+      "baseline_mean_l2": 2.3238491477870347,
+      "hera_mean_l2": 2.5510122724951407,
+      "hera_minus_baseline": 0.22716312470810607,
+      "improvement_percent": -9.775295652234139
+    },
+    {
+      "step": 25,
+      "baseline_mean_l2": 2.391729570620133,
+      "hera_mean_l2": 2.6570926050393373,
+      "hera_minus_baseline": 0.26536303441920417,
+      "improvement_percent": -11.095026698624636
+    },
+    {
+      "step": 26,
+      "baseline_mean_l2": 2.5186244336486685,
+      "hera_mean_l2": 2.7221860947128826,
+      "hera_minus_baseline": 0.20356166106421414,
+      "improvement_percent": -8.082255470273488
+    },
+    {
+      "step": 27,
+      "baseline_mean_l2": 2.6319239195368196,
+      "hera_mean_l2": 2.80234860029935,
+      "hera_minus_baseline": 0.17042468076253048,
+      "improvement_percent": -6.475289027067421
+    },
+    {
+      "step": 28,
+      "baseline_mean_l2": 2.701331398863132,
+      "hera_mean_l2": 2.8988370852799448,
+      "hera_minus_baseline": 0.19750568641681276,
+      "improvement_percent": -7.311420083442334
+    },
+    {
+      "step": 29,
+      "baseline_mean_l2": 2.7724986280297585,
+      "hera_mean_l2": 3.0115901071553393,
+      "hera_minus_baseline": 0.2390914791255807,
+      "improvement_percent": -8.623682504596514
+    },
+    {
+      "step": 30,
+      "baseline_mean_l2": 2.858625262006831,
+      "hera_mean_l2": 3.1318447614008074,
+      "hera_minus_baseline": 0.2732194993939765,
+      "improvement_percent": -9.55772353324021
+    },
+    {
+      "step": 31,
+      "baseline_mean_l2": 2.9515609889963876,
+      "hera_mean_l2": 3.240390040529597,
+      "hera_minus_baseline": 0.2888290515332095,
+      "improvement_percent": -9.785637247882836
+    },
+    {
+      "step": 32,
+      "baseline_mean_l2": 3.039177573429017,
+      "hera_mean_l2": 3.323633867983991,
+      "hera_minus_baseline": 0.2844562945549738,
+      "improvement_percent": -9.35964706511143
+    },
+    {
+      "step": 33,
+      "baseline_mean_l2": 3.109354265242937,
+      "hera_mean_l2": 3.3868887373493126,
+      "hera_minus_baseline": 0.2775344721063755,
+      "improvement_percent": -8.925791287558269
+    },
+    {
+      "step": 34,
+      "baseline_mean_l2": 3.1993924020345625,
+      "hera_mean_l2": 3.4125673020547866,
+      "hera_minus_baseline": 0.2131749000202241,
+      "improvement_percent": -6.6629807548665045
+    },
+    {
+      "step": 35,
+      "baseline_mean_l2": 3.2745262124362315,
+      "hera_mean_l2": 3.5035194359202952,
+      "hera_minus_baseline": 0.2289932234840637,
+      "improvement_percent": -6.993171183494478
+    },
+    {
+      "step": 36,
+      "baseline_mean_l2": 3.3339700296064416,
+      "hera_mean_l2": 3.5587184868466433,
+      "hera_minus_baseline": 0.22474845724020165,
+      "improvement_percent": -6.741166094607396
+    },
+    {
+      "step": 37,
+      "baseline_mean_l2": 3.362317560262433,
+      "hera_mean_l2": 3.6181221094911993,
+      "hera_minus_baseline": 0.2558045492287664,
+      "improvement_percent": -7.607983024922861
+    },
+    {
+      "step": 38,
+      "baseline_mean_l2": 3.419039774825744,
+      "hera_mean_l2": 3.7249895761128005,
+      "hera_minus_baseline": 0.3059498012870563,
+      "improvement_percent": -8.948413046837087
+    },
+    {
+      "step": 39,
+      "baseline_mean_l2": 3.5148746655881755,
+      "hera_mean_l2": 3.7703799083634957,
+      "hera_minus_baseline": 0.25550524277532016,
+      "improvement_percent": -7.269256149495281
+    },
+    {
+      "step": 40,
+      "baseline_mean_l2": 3.5998860414196963,
+      "hera_mean_l2": 3.890097613459733,
+      "hera_minus_baseline": 0.2902115720400369,
+      "improvement_percent": -8.061687750692947
+    },
+    {
+      "step": 41,
+      "baseline_mean_l2": 3.6890955075078224,
+      "hera_mean_l2": 3.9946206671365756,
+      "hera_minus_baseline": 0.30552515962875315,
+      "improvement_percent": -8.281844669159879
+    },
+    {
+      "step": 42,
+      "baseline_mean_l2": 3.7858094998662866,
+      "hera_mean_l2": 4.024824692343204,
+      "hera_minus_baseline": 0.23901519247691727,
+      "improvement_percent": -6.3134500688785105
+    },
+    {
+      "step": 43,
+      "baseline_mean_l2": 3.8831756152369667,
+      "hera_mean_l2": 4.0795883646507445,
+      "hera_minus_baseline": 0.19641274941377773,
+      "improvement_percent": -5.058044468632455
+    },
+    {
+      "step": 44,
+      "baseline_mean_l2": 3.9634597162673084,
+      "hera_mean_l2": 4.083287462950078,
+      "hera_minus_baseline": 0.1198277466827693,
+      "improvement_percent": -3.0233118351363037
+    },
+    {
+      "step": 45,
+      "baseline_mean_l2": 4.024889084938039,
+      "hera_mean_l2": 4.105082765568788,
+      "hera_minus_baseline": 0.0801936806307495,
+      "improvement_percent": -1.9924444857586439
+    },
+    {
+      "step": 46,
+      "baseline_mean_l2": 4.060677826201084,
+      "hera_mean_l2": 4.162397355641886,
+      "hera_minus_baseline": 0.10171952944080243,
+      "improvement_percent": -2.5049889155073615
+    },
+    {
+      "step": 47,
+      "baseline_mean_l2": 4.1312187840298105,
+      "hera_mean_l2": 4.207678899257666,
+      "hera_minus_baseline": 0.07646011522785567,
+      "improvement_percent": -1.8507883320881016
+    },
+    {
+      "step": 48,
+      "baseline_mean_l2": 4.239865032826954,
+      "hera_mean_l2": 4.258735966720513,
+      "hera_minus_baseline": 0.01887093389355954,
+      "improvement_percent": -0.44508336344322824
+    },
+    {
+      "step": 49,
+      "baseline_mean_l2": 4.242187143177871,
+      "hera_mean_l2": 4.321484340799953,
+      "hera_minus_baseline": 0.07929719762208176,
+      "improvement_percent": -1.8692526978590418
+    },
+    {
+      "step": 50,
+      "baseline_mean_l2": 4.28215959737978,
+      "hera_mean_l2": 4.310288254198024,
+      "hera_minus_baseline": 0.028128656818243947,
+      "improvement_percent": -0.6568801600822083
+    }
+  ],
+  "hera_checkpoint_hash": "757e236751a6eb6c573cd8c40363ce3d0157eb6874508840747c0cfccdc7881c"
+}

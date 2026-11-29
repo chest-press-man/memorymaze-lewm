@@ -1,0 +1,16 @@
+{
+  "updates": 10000,
+  "configured_updates": 10000,
+  "completed": true,
+  "elapsed_seconds": 8561.227387618273,
+  "changed_parameter_tensors": 309,
+  "max_parameter_change": 0.09143608808517456,
+  "encoder_changed_tensors": 198,
+  "predictor_changed_tensors": 81,
+  "best_validation_mse": 0.027561809718608856,
+  "initial_validation_std": 0.43522488832473755,
+  "eligible_std_floor": 0.043522488832473755,
+  "peak_gpu_allocated_bytes": 2865807360,
+  "purpose": "controlled_data_scale_dense_v2",
+  "claim": "fixed-budget execution; convergence and memory performance require separate evidence"
+}
