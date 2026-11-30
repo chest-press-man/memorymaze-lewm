@@ -1,3 +1,5 @@
+> 최신 팀 규칙은 [TEAM_GIT_RULES.md](TEAM_GIT_RULES.md)를 따른다. 핵심은 모델·Probe 구현의 공존이며, 공통 학습 코드 사용을 강제하지 않는다.
+
 # 팀 모델 관리 방식 및 적용 안내
 
 ## 목적
@@ -17,7 +19,7 @@
 
 1. main의 관리 기능을 자기 브랜치에 반영한다. 작업 중 변경을 먼저 보존하고 충돌은 확인한다.
 2. 모델마다 고유 model_id를 학습 config에 적는다. 예: lewm, lewm-dense, r-lewm, juno, slot-jepa. 기존 config와 다른 팀원 모듈을 교체하지 않는다.
-3. 공통 train/export/rollout/probe를 사용한다. export 후 가중치가 등록되고 probe 완료 후 짝 Probe와 결과가 추가된다.
+3. 가능하면 공통 train/export/rollout/probe를 재사용한다. 모델 전용 학습·평가 구현도 허용한다. export 후 가중치가 등록되고 probe 완료 후 짝 Probe와 결과가 추가된다.
 4. 개인 학습/평가 스크립트가 공통 명령을 우회하면 자동 등록되지 않는다. 이 경우 아래 직접 등록을 실행하거나 동일 archive_model 함수를 호출한다.
 5. 완료 모델은 model-store에서 조회·검증한다. 재실행은 항상 새 run 경로를 사용한다.
 
