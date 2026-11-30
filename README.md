@@ -67,3 +67,5 @@ export/probe 완료 시 모델·설정·짝 Probe·결과를 모델별로 보존
 서버 보관으로 끝내지 않고, 완료 모델을 검증한 ZIP으로 GitHub Release에 게시한다. [개발부터 팀 배포까지의 절차](docs/TEAM_DEVELOPMENT_PROCESS.md). 배포 묶음 생성은 `python -m scripts.package_models --store PATH --out NEW_PATH`를 사용한다.
 
 팀원별 모델·Probe의 개발 경로와 main 병합 기준은 [팀 Git 규칙](docs/TEAM_GIT_RULES.md)을 따른다. 데이터/평가 규약은 맞추되 모델·Probe 구현을 단일 코드로 강제하지 않는다.
+
+완료된 모델 9개 버전은 [팀 공유 Release](https://github.com/chest-press-man/memorymaze-lewm/releases/tag/team-models-20261201)에서 가중치·짝 위치 Probe·설정·결과를 내려받을 수 있다. 새 관측 경험 Probe는 개발 중으로 이번 배포에 포함하지 않았다.
