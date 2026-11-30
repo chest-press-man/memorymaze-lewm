@@ -109,3 +109,37 @@ def test_dense_training_resume_and_export(tmp_path):
     for k in a['model']:torch.testing.assert_close(a['model'][k],b['model'][k],rtol=0,atol=0)
     model=create_model(a['model_config']);model.load_state_dict(a['model'])
     assert not torch.equal(model.teacher.embeddings.cls_token,model.encoder.embeddings.cls_token)
+
+
+def test_dense_export_is_automatically_archived_without_teacher(tmp_path,monkeypatch):
+    import sys
+    from memorymaze_lewm.__main__ import main
+    from memorymaze_lewm.registry import list_models
+    from memorymaze_lewm.io import sha256
+    c=config();c['_model_factory']='memorymaze_lewm.spatial_dense:build_c'
+    model=create_model(c)
+    source=tmp_path/'source.pt'
+    torch.save({'model':model.state_dict(),'model_config':c,'config':{'model_id':'test-dense'},
+                'action_stats':{},'initialization':{},'update':1},source)
+    store=tmp_path/'store';monkeypatch.setenv('LEWM_MODEL_STORE',str(store))
+    output=tmp_path/'inference.pt'
+    monkeypatch.setattr(sys,'argv',['lewm','export','--checkpoint',str(source),'--out',str(output)])
+    main()
+    exported=torch.load(output,weights_only=False)
+    assert exported['model_config']['spatial_dense']=={'pooling':True,'dense':False}
+    assert not any(k.startswith(('teacher.','patch_predictor.')) for k in exported['model'])
+    restored=create_model(exported['model_config']);restored.load_state_dict(exported['model'],strict=True)
+    rows=list_models(store,verify=True)
+    assert len(rows)==1 and rows[0]['version']==sha256(output)
+
+
+def test_owner_model_card_keeps_unfinished_seen_probe_separate():
+    from memorymaze_lewm.io import read_json
+    root=Path(__file__).parents[1]
+    card=read_json(root/'models/lewm-dense.json')
+    cfg=read_json(root/card['config'])
+    assert card['model_id']==cfg['purpose']
+    assert card['model_factory']=='memorymaze_lewm.spatial_dense:build_b'
+    assert card['evaluations']['relative_position']['status']=='available'
+    seen=card['evaluations']['seen_red_experience']
+    assert seen['status']=='in_progress' and seen['artifact'] is None and seen['metrics'] is None

@@ -129,7 +129,9 @@ def train(config_path,splits_path,run_dir,pretrained_dir=None,resume=False,model
         torch.set_rng_state(checkpoint['torch_rng']);np.random.set_state(checkpoint['numpy_rng']);random.setstate(checkpoint['python_rng'])
         if device=='cuda' and checkpoint.get('cuda_rng') is not None:torch.cuda.set_rng_state_all(checkpoint['cuda_rng'])
     before={k:v.detach().cpu().clone() for k,v in model.state_dict().items() if v.is_floating_point() and not k.endswith(('running_mean','running_var'))}
-    metadata={'config':cfg,'initialization':provenance,'action_stats':stats,'torch':torch.__version__,
+    from .registry import source_state,resumed_source
+    code_source=resumed_source(checkpoint.get('source_code'),source_state()) if resume else source_state()
+    metadata={'source_code':code_source,'config':cfg,'initialization':provenance,'action_stats':stats,'torch':torch.__version__,
               'device':device,'parameter_count':sum(p.numel() for p in model.parameters()),
               'trainable_parameter_count':sum(p.numel() for p in model.parameters() if p.requires_grad),'signature':signature,
               'pretrained_weights_hash':sha256(Path(pretrained_dir)/'weights.pt') if pretrained_dir else None}
@@ -152,7 +154,7 @@ def train(config_path,splits_path,run_dir,pretrained_dir=None,resume=False,model
     if device=='cuda':torch.cuda.reset_peak_memory_stats()
     started=time.perf_counter()
     def snapshot():
-        return {'model':model.state_dict(),'model_config':model_cfg,'config':cfg,'action_stats':stats,
+        return {'source_code':code_source,'model':model.state_dict(),'model_config':model_cfg,'config':cfg,'action_stats':stats,
                 'initialization':provenance,'initial_validation_std':initial_std,'optimizer':optimizer.state_dict(),'update':step,'best_validation_mse':best,
                 'sampler_state':rng.bit_generator.state,'torch_rng':torch.get_rng_state(),
                 'numpy_rng':np.random.get_state(),'python_rng':random.getstate(),

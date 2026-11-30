@@ -18,8 +18,18 @@ def main():
     p=sub.add_parser('probe');p.add_argument('--latents',required=True);p.add_argument('--out',required=True)
     p=sub.add_parser('diagnose');p.add_argument('--checkpoint',required=True);p.add_argument('--segments',default='data/segments_reviewed.json');p.add_argument('--out',required=True);p.add_argument('--device',default='cpu')
     p=sub.add_parser('export');p.add_argument('--checkpoint',required=True);p.add_argument('--out',required=True)
+    p=sub.add_parser('models');p.add_argument('--root');p.add_argument('--verify',action='store_true')
+    p=sub.add_parser('model-archive');p.add_argument('--checkpoint',required=True);p.add_argument('--probe');p.add_argument('--metrics');p.add_argument('--model-id');p.add_argument('--root')
+    p=sub.add_parser('model-scan');p.add_argument('--runs',required=True);p.add_argument('--root')
     args=parser.parse_args()
-    if args.command=='acquire':
+    if args.command in ['models','model-archive','model-scan']:
+        import json
+        from .registry import archive_model,list_models,scan_runs
+        if args.command=='models':result=list_models(args.root,args.verify)
+        elif args.command=='model-scan':result=scan_runs(args.runs,args.root)
+        else:result=str(archive_model(args.checkpoint,args.root,args.model_id,args.probe,args.metrics))
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+    elif args.command=='acquire':
         from .acquire import acquire
         acquire(args.root,args.train,args.eval,args.eval_skip,args.workers)
     elif args.command=='prepare':
@@ -72,7 +82,11 @@ def main():
             from .model import create_model
             model=create_model(checkpoint['model_config']);model.load_state_dict(checkpoint['model'],strict=True)
             exported['model'],exported['model_config']=model.inference_state(checkpoint['model_config'])
-        save_checkpoint(out,exported);print(out)
+        for key in ['source_code','signature']:
+            if key in checkpoint:exported[key]=checkpoint[key]
+        save_checkpoint(out,exported)
+        from .registry import archive_model
+        print('Model archive:',archive_model(out));print(out)
 
 
 if __name__=='__main__':main()
