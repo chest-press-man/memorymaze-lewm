@@ -35,7 +35,7 @@ Probe만 바뀌어도 원본 Probe를 덮어쓰지 않는다. capsule에는 모�
 
 ## 보관 위치
 
-학교의 새 cluster_run.sh는 기본으로 `$HOME/workspace/model-store`를 사용한다. 같은 계정의 다른 팀원 브랜치·worktree에서도 같은 보관소를 사용하므로 한 목록으로 볼 수 있다. 로컬 기본은 현재 프로젝트의 artifacts/models다.
+학교의 새 cluster_run.sh는 기본으로 `$HOME/workspace/model-store`를 사용한다. 본인 계정에서 실행하는 다른 브랜치·worktree에서도 같은 보관소를 사용하므로 한 목록으로 볼 수 있다. 로컬 기본은 현재 프로젝트의 artifacts/models다.
 
 서로 다른 서버 계정은 보관소가 자동 공유되지 않는다. 이 경우 허가된 공유 경로를 LEWM_MODEL_STORE로 지정하거나 보존 묶음을 같은 저장소로 복사해야 한다. 별도 동기화 서비스는 이번 범위에 없다.
 
