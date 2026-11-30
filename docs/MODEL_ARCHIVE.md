@@ -81,3 +81,5 @@ python -m memorymaze_lewm model-archive \
 등록한 inference.pt와 짝 evaluations/.../probe 파일을 함께 사용한다. 정확한 모델 코드는 기록된 commit 또는 source.zip에서 복원한다. legacy source 미확인 표시는 가중치가 보존됐다는 뜻이지 다른 코드에서 바로 재현된다는 보장이 아니다.
 
 보관소 목록은 로컬/서버 조회다. 팀원의 서로 다른 Git 브랜치가 자동 병합되거나 모든 가중치가 GitHub에 게시된 것으로 해석하지 않는다.
+
+개인 스크립트가 공통 export/probe를 호출하지 않으면 자동 등록되지 않는다. CLI model-archive 또는 archive_model을 명시적으로 사용한다. 팀 공유용 요약은 [TEAM_MODEL_MANAGEMENT.md](TEAM_MODEL_MANAGEMENT.md)를 참고한다.
