@@ -61,3 +61,7 @@ python -m memorymaze_lewm pretrained --out data/pretrained/cube
 export/probe 완료 시 모델·설정·짝 Probe·결과를 모델별로 보존한다. [사용법과 팀원 적용 순서](docs/MODEL_ARCHIVE.md). 목록은 `python -m memorymaze_lewm models`, 기존 실험 등록은 `python -m memorymaze_lewm model-scan --runs runs`를 사용한다.
 
 성원 V-JEPA 작업의 모델 ID·가중치 버전·평가별 상태는 [적용 현황](docs/SEONGWON_MODEL_MANAGEMENT.md)과 [모델 카드](models/lewm-dense.json)에서 확인한다. 새 관측 경험 Probe는 기존 위치 Probe와 구분하여 개발 중으로 표시한다.
+
+## 팀 개발·배포 절차
+
+서버 보관으로 끝내지 않고, 완료 모델을 검증한 ZIP으로 GitHub Release에 게시한다. [개발부터 팀 배포까지의 절차](docs/TEAM_DEVELOPMENT_PROCESS.md). 배포 묶음 생성은 `python -m scripts.package_models --store PATH --out NEW_PATH`를 사용한다.
