@@ -25,7 +25,7 @@ def public_metadata(value):
     return value
 
 
-def package_models(store,out,code_ref):
+def package_models(store,out,code_ref,snapshot=None):
     out=Path(out)
     if out.exists():raise FileExistsError('Release output must be new')
     rows=list_models(store,verify=True)
@@ -103,6 +103,7 @@ def package_models(store,out,code_ref):
             del a,b,state,payload,check;gc.collect()
     seen_included=any('seen_red_experience' in e['evaluation_kinds'] for e in entries)
     result={'runtime_code_commit':code_ref,'models':entries,'seen_probe_status':'included' if seen_included else 'not_included'}
+    if snapshot:write_json(out/'SOURCE_SNAPSHOT.json',snapshot)
     write_json(out/'MODEL_INDEX.json',result)
     lines=['# 팀 공유 모델 다운로드 안내','',f'총 {len(entries)}개 버전. 복원 코드 commit: `{code_ref}`.','',
            '각 ZIP은 학습된 가중치·모델/학습 설정·완료된 위치 Probe·평가 결과·파일 hash를 포함합니다. 새 경험 Probe는 포함하지 않습니다.','',
@@ -119,9 +120,18 @@ def package_models(store,out,code_ref):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--store',required=True,type=Path);parser.add_argument('--out',required=True,type=Path)
-    args=parser.parse_args();source=source_state()
-    if not source['commit'] or source['dirty']:raise RuntimeError('Commit source changes before making a team release')
-    package_models(args.store,args.out,source['commit'])
+    parser.add_argument('--source-snapshot',type=Path)
+    args=parser.parse_args()
+    snapshot=None
+    if args.source_snapshot:
+        from scripts.source_snapshot import verify_snapshot
+        snapshot=read_json(args.source_snapshot)
+        commit=verify_snapshot(Path(__file__).resolve().parents[1],snapshot)
+    else:
+        source=source_state()
+        if not source['commit'] or source['dirty']:raise RuntimeError('Clean Git source or a verified --source-snapshot is required')
+        commit=source['commit']
+    package_models(args.store,args.out,commit,snapshot)
 
 
 if __name__=='__main__':main()

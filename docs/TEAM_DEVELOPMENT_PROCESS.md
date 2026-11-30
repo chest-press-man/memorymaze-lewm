@@ -49,6 +49,8 @@ bash scripts/cluster_run.sh -m scripts.package_models \
 
 여러 평가가 있으면 evaluations 하위에 각각 포함한다. 위치 평가가 하나인 현재 모델 묶음은 편의를 위해 최상위 probe.npz/metrics.json도 제공한다. 미래에 경험 Probe를 추가할 때는 평가 종류를 명시하고 실제로 완료된 파일만 등록한다.
 
+계산 노드에 Git이 없을 때는 Git이 있는 장비의 동일 commit에서 `python -m scripts.source_snapshot --out execution/source-snapshot.json`으로 파일 hash 목록을 만든다. 같은 코드 checkout에 이 파일을 전달한 뒤 패키징 명령에 `--source-snapshot execution/source-snapshot.json`을 추가한다. 실제 소스 파일이 하나라도 다르면 패키징을 거부한다. 단순히 코드 버전 문자열만 지정해 확인을 생략하지 않는다.
+
 ## 5. GitHub Release 게시
 
 - tag는 복원 검증한 코드 commit을 가리킨다. 학습 당시 source가 없는 legacy 모델을 이 commit에서 학습했다고 소급 주장하지 않는다.
