@@ -55,3 +55,7 @@ python -m memorymaze_lewm pretrained --out data/pretrained/cube
 ## 모델 자동 보존
 
 export/probe 완료 시 모델·설정·짝 Probe·결과를 모델별로 보존한다. [사용법과 팀원 적용 순서](docs/MODEL_ARCHIVE.md). 목록은 `python -m memorymaze_lewm models`, 기존 실험 등록은 `python -m memorymaze_lewm model-scan --runs runs`를 사용한다.
+
+## AI와 작업 시작
+
+팀 AI 지침은 루트 [AGENTS.md](AGENTS.md)에 있다. Claude Code는 [CLAUDE.md](CLAUDE.md)에서 같은 파일을 참조한다. [팀원 AI 시작 안내](docs/AI_ONBOARDING.md)를 읽고 자기 브랜치에 지침이 실제 반영됐는지 확인한다.
