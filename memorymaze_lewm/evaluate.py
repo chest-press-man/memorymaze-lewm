@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 
 from .data import HORIZONS
-from .io import read_json, write_json
+from .io import read_json, write_json, sha256
 from .probe import balanced_weights,fit_ridge,predict
 
 
@@ -90,7 +90,7 @@ def run_probe(latent_dir,out_dir):
     main=episode_metrics(errors,test['episode'],test['horizon'],steps)
     ref=episode_metrics(baseline,test['episode'],test['horizon'],steps)
     growth=episode_metrics(increase,test['episode'],test['horizon'],steps)
-    result={'selected_lambda':float(best['lambda']),'validation_scores':scores,'model':main,'constant_reference':ref,
+    result={'probe_sha256':sha256(out/'probe.npz'),'selected_lambda':float(best['lambda']),'validation_scores':scores,'model':main,'constant_reference':ref,
             f'increase_from_step{first}':growth,'constant_coordinate':constant.tolist(),
             'step_mean_reference':episode_metrics(step_baseline,test['episode'],test['horizon'],steps),
             'hidden_heuristic':episode_metrics(errors[test['visibility']=='hidden'],test['episode'][test['visibility']=='hidden'],test['horizon'][test['visibility']=='hidden'],steps),
@@ -118,4 +118,6 @@ def run_probe(latent_dir,out_dir):
     if first==0:ax.axvline(.5,color='grey',alpha=.5)
     ax.set(xlabel='Step (0 = observed initial state)',ylabel='Mean position L2 error (grid cells)',title='Memory Maze: fixed-model dense readout')
     ax.legend();ax.grid(alpha=.25);fig.tight_layout();fig.savefig(out/'position_error.png',dpi=160);plt.close(fig)
+    from .registry import archive_probe
+    archive_probe(out)
     return result
