@@ -101,3 +101,7 @@ GitHub에서 Pull Request를 만들고 팀원이 검토한 뒤 main에 합친다
 ## 원본 출처
 
 `memorymaze_lewm/vendor/SOURCES.json`에 upstream commit·출처·hash를 기록했다. 포함된 LeWM 및 stable-worldmodel 라이선스 파일을 유지한다. 데이터·공개 가중치의 사용 조건은 해당 원본 배포 조건을 따른다.
+
+## 모델 자동 보존
+
+export/probe 완료 시 모델·설정·짝 Probe·결과를 모델별로 보존한다. [사용법과 팀원 적용 순서](docs/MODEL_ARCHIVE.md). 목록은 `python -m memorymaze_lewm models`, 기존 실험 등록은 `python -m memorymaze_lewm model-scan --runs runs`를 사용한다.

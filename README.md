@@ -51,3 +51,21 @@ python -m memorymaze_lewm pretrained --out data/pretrained/cube
 - 평가: `build_adapter(checkpoint,device)`를 `--factory`로 연결. initial_latent→[D], rollout→[T,D]. 각 구간에서 memory 초기화.
 - 모델마다 같은 episode·step·선택 규칙으로 Probe 재학습. 다른 latent 축에 동일 Probe 가중치를 공유하지 않는다.
 - 수정·기여는 별도 브랜치와 PR. main 병합은 저장소 소유자가 통제한다.
+
+## V-JEPA 2.1 아이디어 적용 실험
+
+[구조·재실행·seed42 결과 보고서](docs/SPATIAL_DENSE_EXPERIMENT_REPORT.md). 기존 LeWM에 Spatial Pooling과 Dense 보조 학습을 분리 적용한 프로젝트 실험이다. 공식 V-JEPA 모델/가중치를 사용한 전체 재현이 아니다. Dense 단독 B가 수치상 우세했지만 단일 seed에서 확정적인 개선은 확인하지 못했다. 추가 seed 반복 결과는 별도 반영 예정이다.
+
+## 모델 자동 보존
+
+export/probe 완료 시 모델·설정·짝 Probe·결과를 모델별로 보존한다. [사용법과 팀원 적용 순서](docs/MODEL_ARCHIVE.md). 목록은 `python -m memorymaze_lewm models`, 기존 실험 등록은 `python -m memorymaze_lewm model-scan --runs runs`를 사용한다.
+
+성원 V-JEPA 작업의 모델 ID·가중치 버전·평가별 상태는 [적용 현황](docs/SEONGWON_MODEL_MANAGEMENT.md)과 [모델 카드](models/lewm-dense.json)에서 확인한다. 새 관측 경험 Probe는 기존 위치 Probe와 구분하여 개발 중으로 표시한다.
+
+## 팀 개발·배포 절차
+
+서버 보관으로 끝내지 않고, 완료 모델을 검증한 ZIP으로 GitHub Release에 게시한다. [개발부터 팀 배포까지의 절차](docs/TEAM_DEVELOPMENT_PROCESS.md). 배포 묶음 생성은 `python -m scripts.package_models --store PATH --out NEW_PATH`를 사용한다.
+
+팀원별 모델·Probe의 개발 경로와 main 병합 기준은 [팀 Git 규칙](docs/TEAM_GIT_RULES.md)을 따른다. 데이터/평가 규약은 맞추되 모델·Probe 구현을 단일 코드로 강제하지 않는다.
+
+완료된 모델 9개 버전은 [팀 공유 Release](https://github.com/chest-press-man/memorymaze-lewm/releases/tag/team-models-20261201)에서 가중치·짝 위치 Probe·설정·결과를 내려받을 수 있다. 새 관측 경험 Probe는 개발 중으로 이번 배포에 포함하지 않았다.

@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONUNBUFFERED=1
+export LEWM_MODEL_STORE="${LEWM_MODEL_STORE:-$HOME/workspace/model-store}"
 export PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=3
 export MKL_NUM_THREADS=3

@@ -1,0 +1,107 @@
+{
+  "a": {
+    "future_1_50": {
+      "control_l2": 2.73945471517679,
+      "candidate_l2": 2.757833429635754,
+      "candidate_minus_control": 0.01837871445896445,
+      "bootstrap_95_ci": [
+        -0.062132173801737446,
+        0.09386737619477555
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    },
+    "late_20_50": {
+      "control_l2": 3.138539419863623,
+      "candidate_l2": 3.178424767015821,
+      "candidate_minus_control": 0.03988534715219831,
+      "bootstrap_95_ci": [
+        -0.06772633475194714,
+        0.14302644077627252
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    },
+    "step50": {
+      "control_l2": 4.163083278902768,
+      "candidate_l2": 4.282613755882994,
+      "candidate_minus_control": 0.11953047698022527,
+      "bootstrap_95_ci": [
+        -0.07786624487947806,
+        0.3148638295093606
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    }
+  },
+  "b": {
+    "future_1_50": {
+      "control_l2": 2.73945471517679,
+      "candidate_l2": 2.715246880906007,
+      "candidate_minus_control": -0.024207834270782862,
+      "bootstrap_95_ci": [
+        -0.05142991987778502,
+        0.004611453872531338
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    },
+    "late_20_50": {
+      "control_l2": 3.138539419863623,
+      "candidate_l2": 3.106742684678093,
+      "candidate_minus_control": -0.031796735185529806,
+      "bootstrap_95_ci": [
+        -0.07081446639921134,
+        0.00913943676375786
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    },
+    "step50": {
+      "control_l2": 4.163083278902768,
+      "candidate_l2": 4.108672802807625,
+      "candidate_minus_control": -0.05441047609514328,
+      "bootstrap_95_ci": [
+        -0.14378553558006651,
+        0.030896724005540218
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    }
+  },
+  "c": {
+    "future_1_50": {
+      "control_l2": 2.73945471517679,
+      "candidate_l2": 2.763700178051771,
+      "candidate_minus_control": 0.024245462874981468,
+      "bootstrap_95_ci": [
+        -0.05867821325516592,
+        0.10061955475807745
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    },
+    "late_20_50": {
+      "control_l2": 3.138539419863623,
+      "candidate_l2": 3.1926229984906977,
+      "candidate_minus_control": 0.05408357862707499,
+      "bootstrap_95_ci": [
+        -0.05381137737195176,
+        0.15866744335215005
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    },
+    "step50": {
+      "control_l2": 4.163083278902768,
+      "candidate_l2": 4.265123997296605,
+      "candidate_minus_control": 0.10204071839383752,
+      "bootstrap_95_ci": [
+        -0.09722140579484441,
+        0.29880149817081425
+      ],
+      "paired_episodes": 156,
+      "interpretation": "negative difference favors candidate; exploratory single-seed comparison"
+    }
+  }
+}

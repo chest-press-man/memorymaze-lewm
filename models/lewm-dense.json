@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "model_id": "spatial_dense_fixed_budget_b",
+  "display_name": "LeWM + Dense (V-JEPA 2.1 idea adaptation)",
+  "owner": "성원",
+  "config": "configs/spatial_b.json",
+  "model_factory": "memorymaze_lewm.spatial_dense:build_b",
+  "code_branch": "feat/vjepa-spatial-dense-seed42",
+  "training_status": "completed",
+  "versions": [
+    {
+      "seed": 42,
+      "checkpoint_sha256": "f74efbefa5c142ee21d0e3eda2885cdb2c7141bf0b4e2e8236299c9d2110878b",
+      "position_evaluations_archived": 1,
+      "checkpoint_update": 8750
+    },
+    {
+      "seed": 43,
+      "checkpoint_sha256": "87176272adb9a585620d2eec50b39335b3d416c9c3ada1c091257068c0b20683",
+      "position_evaluations_archived": 1,
+      "checkpoint_update": 9000
+    },
+    {
+      "seed": 44,
+      "checkpoint_sha256": "300c69bdaef48254114c482f7dd602f3b8c37834ab42ff3b23035b08c2dabd07",
+      "position_evaluations_archived": 1,
+      "checkpoint_update": 9000
+    }
+  ],
+  "evaluations": {
+    "relative_position": {
+      "status": "available",
+      "report": "docs/SPATIAL_DENSE_EXPERIMENT_REPORT.md",
+      "report_scope": "seed42 comparison; additional-seed results not published here",
+      "legacy_probe_binding": "unverified"
+    },
+    "seen_red_experience": {
+      "status": "in_progress",
+      "code_branch": "feat/red-ball-seen-probe",
+      "artifact": null,
+      "metrics": null,
+      "note": "새 평가지표용 Probe; 완료·검증 후 별도 평가 버전으로 등록"
+    }
+  }
+}
