@@ -1,0 +1,99 @@
+{
+  "seed": 42,
+  "horizon": 50,
+  "mem_dim": 512,
+  "rev_hidden": 1024,
+  "ema_alphas": [
+    0.9,
+    0.99
+  ],
+  "cache": {
+    "chunk": 256,
+    "splits": [
+      "model_train",
+      "model_val"
+    ],
+    "max_episodes": {
+      "model_train": null,
+      "model_val": null
+    }
+  },
+  "stage1": {
+    "updates": 8000,
+    "batch": 256,
+    "lr_mem": 0.001,
+    "weight_decay": 0.0001,
+    "val_every": 500,
+    "val_batches": 16,
+    "w_rev": 1.0
+  },
+  "stage2": {
+    "updates": 6000,
+    "batch": 128,
+    "lr_mem": 0.0005,
+    "lr_base": 5e-05,
+    "weight_decay": 0.0001,
+    "val_every": 500,
+    "val_batches": 16,
+    "w_ms": 1.0,
+    "w_rev": 1.0,
+    "w_tf": 1.0
+  },
+  "stage3a": {
+    "horizon": 100,
+    "updates": 4000,
+    "batch": 64,
+    "lr_mem": 0.0003,
+    "lr_base": 3e-05,
+    "weight_decay": 0.0001,
+    "val_every": 500,
+    "val_batches": 16,
+    "w_ms": 1.0,
+    "w_rev": 1.0,
+    "w_tf": 1.0
+  },
+  "stage3b": {
+    "horizon": 50,
+    "updates": 3000,
+    "batch": 32,
+    "grad_frames": 4,
+    "lr_mem": 0.0003,
+    "lr_base": 3e-05,
+    "lr_encoder": 1e-05,
+    "weight_decay": 0.001,
+    "val_every": 250,
+    "val_batches": 8,
+    "w_ms": 1.0,
+    "w_rev": 1.0,
+    "max_train_episodes": 300,
+    "max_val_episodes": 30,
+    "amp": false,
+    "encode_chunk": 256,
+    "sigreg_weight": null,
+    "sigreg_projections": null
+  },
+  "stage3cd": {
+    "horizon": 50,
+    "updates": 3000,
+    "batch": 64,
+    "lr_mem": 0.0003,
+    "lr_base": 3e-05,
+    "weight_decay": 0.0001,
+    "val_every": 500,
+    "val_batches": 16,
+    "w_ms": 1.0,
+    "w_rev": 1.0,
+    "w_tf": 1.0
+  },
+  "eval": {
+    "n_boot": 1000,
+    "probe_workers": 4,
+    "threads_per_worker": 2,
+    "eval_test": true
+  },
+  "gates": {
+    "gate1_min_gain": 0.05,
+    "gate2_auroc_tolerance": 0.02,
+    "gate2_mse_ratio": 1.05
+  }
+}

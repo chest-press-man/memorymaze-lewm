@@ -1,0 +1,4 @@
+{
+  "eval": {"probe_workers": 1, "threads_per_worker": 3},
+  "stage3b": {"batch": 16, "max_train_episodes": 150, "max_val_episodes": 20}
+}

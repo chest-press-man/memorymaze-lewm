@@ -1,0 +1,67 @@
+{
+  "gate0": {
+    "pass": true,
+    "val_auroc_long": {
+      "baseline/pred": 0.4820000000000004,
+      "copy3/full": 0.6840000000000006,
+      "patchmean/full": 0.7968000000000007,
+      "patchmax/full": 0.8000000000000006
+    },
+    "baseline_h0_val": 0.6159000000000006,
+    "ceiling_for_latent_memory(copy3)": 0.6840000000000006,
+    "baseline_val_rollout_mse": {
+      "50": 1.01892264559865,
+      "100": 1.1495502516627312
+    },
+    "notes": [
+      "patch token 풀링 특징이 CLS latent 보다 잘 읽힙니다. 기억 입력을 patch 기반으로 바꾸면 상한이 올라갈 수 있습니다."
+    ]
+  },
+  "gate1": {
+    "pass": true,
+    "criterion": "val AUROC(h20/30/40/50) of s1_lstm_rev/mem - baseline >= 0.05",
+    "gain": 0.2243000000000001,
+    "main_val_auroc_long": 0.7063000000000005,
+    "baseline_val_auroc_long": 0.4820000000000004,
+    "copy3_val_auroc_long": 0.6840000000000006,
+    "ablations_val_auroc_long": {
+      "s1_lstm_rev": 0.7063000000000005,
+      "s1_lstm_untrained": 0.5249750000000004,
+      "s1_ema090": 0.5070750000000004,
+      "s1_ema099": 0.7288500000000007
+    }
+  },
+  "gate2": {
+    "pass": true,
+    "criterion": "mem-view val AUROC(long) >= stage1 - 0.02 AND val rollout MSE <= baseline x 1.05",
+    "stage2_val_auroc_long": 0.7127000000000006,
+    "stage1_val_auroc_long": 0.7063000000000005,
+    "stage2_val_rollout_mse": 0.6827416531741619,
+    "baseline_val_rollout_mse": 1.01892264559865,
+    "carry_forward": "s2_lstm_inj_ms_rev",
+    "pred_view_val_auroc_long": 0.6183500000000004
+  },
+  "stage3a": {
+    "source": "s2_lstm_inj_ms_rev",
+    "val_auroc_long_mem": 0.7178750000000006,
+    "source_val_auroc_long_mem": 0.7127000000000006,
+    "retention_r2_at": {
+      "0": 0.9965461455285549,
+      "10": 0.9978613927960396,
+      "25": 0.9980939663946629,
+      "50": 0.998113851994276,
+      "100": 0.997838731855154
+    }
+  },
+  "stage3b": {
+    "completed": true,
+    "source": "s2_lstm_inj_ms_rev",
+    "stopped_early": null,
+    "latent_std": 0.8433086797595024,
+    "initial_latent_std": 0.8859258741140366,
+    "val_auroc_long_mem": 0.7152250000000004,
+    "source_val_auroc_long_mem": 0.7127000000000006,
+    "copy3_val_auroc_long_new_encoder": 0.6830000000000005,
+    "copy3_val_auroc_long_baseline_encoder": 0.6840000000000006
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mem_dim": 64, "rev_hidden": 128,
+  "cache": {"chunk": 128},
+  "stage1": {"updates": 300, "batch": 32, "val_every": 100, "val_batches": 4},
+  "stage2": {"updates": 120, "batch": 32, "val_every": 60, "val_batches": 4},
+  "stage3a": {"horizon": 60, "updates": 60, "batch": 16, "val_every": 30, "val_batches": 4},
+  "stage3b": {"horizon": 50, "updates": 12, "batch": 4, "val_every": 6, "val_batches": 2,
+              "max_train_episodes": 6, "max_val_episodes": 3, "encode_chunk": 64},
+  "stage3cd": {"updates": 4, "batch": 4, "val_every": 2, "val_batches": 2},
+  "eval": {"n_boot": 30, "probe_workers": 2, "threads_per_worker": 1}
+}
