@@ -1,0 +1,13 @@
+{
+  "note": "Separately fitted observed-latent Ridge Probe; not directly comparable to open-loop Probe.",
+  "methods": {
+    "03_control_position": {
+      "test_mean_l2": 0.8371426584996083,
+      "selected_lambda": 0.001
+    },
+    "04_dense_b_position": {
+      "test_mean_l2": 0.8252133558724487,
+      "selected_lambda": 0.001
+    }
+  }
+}

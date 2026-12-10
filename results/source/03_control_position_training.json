@@ -1,0 +1,16 @@
+{
+  "updates": 10000,
+  "configured_updates": 10000,
+  "completed": true,
+  "elapsed_seconds": 8521.179238457233,
+  "changed_parameter_tensors": 299,
+  "max_parameter_change": 0.06758612394332886,
+  "encoder_changed_tensors": 198,
+  "predictor_changed_tensors": 81,
+  "best_validation_mse": 0.01647127144038677,
+  "initial_validation_std": 0.8652426481246949,
+  "eligible_std_floor": 0.0865242648124695,
+  "peak_gpu_allocated_bytes": 2851019264,
+  "purpose": "control_position_supervision_seed42",
+  "claim": "fixed-budget execution; convergence and memory performance require separate evidence"
+}

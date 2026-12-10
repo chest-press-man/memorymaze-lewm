@@ -1,0 +1,16 @@
+{
+  "updates": 10000,
+  "configured_updates": 10000,
+  "completed": true,
+  "elapsed_seconds": 9561.128329683095,
+  "changed_parameter_tensors": 526,
+  "max_parameter_change": 0.11649341881275177,
+  "encoder_changed_tensors": 198,
+  "predictor_changed_tensors": 81,
+  "best_validation_mse": 0.01689223114401102,
+  "initial_validation_std": 0.8652426481246949,
+  "eligible_std_floor": 0.0865242648124695,
+  "peak_gpu_allocated_bytes": 3153160192,
+  "purpose": "dense_b_position_supervision_seed42",
+  "claim": "fixed-budget execution; convergence and memory performance require separate evidence"
+}

@@ -1,0 +1,38 @@
+{
+  "definition": "04 Dense B + Position minus 03 Control + Position (negative favors 04)",
+  "warning": "This comparison is the Dense B effect WITH Position Loss; it does not isolate Position Loss itself.",
+  "unit": "grid cells",
+  "bootstrap": "paired by episode, percentile CI",
+  "replicates": 20000,
+  "seed": 42,
+  "episodes": 156,
+  "windows": {
+    "future_1_50": {
+      "mean_difference": -0.02410680249671668,
+      "bootstrap_95_ci": [
+        -0.05211312335490026,
+        0.004369021352406821
+      ],
+      "episodes_04_better": 90,
+      "episodes_03_better": 66
+    },
+    "late_20_50": {
+      "mean_difference": -0.03166522304219339,
+      "bootstrap_95_ci": [
+        -0.0718950263802338,
+        0.008682275307750485
+      ],
+      "episodes_04_better": 88,
+      "episodes_03_better": 68
+    },
+    "step50": {
+      "mean_difference": -0.045794065003822035,
+      "bootstrap_95_ci": [
+        -0.13386949708135018,
+        0.04087768958249086
+      ],
+      "episodes_04_better": 82,
+      "episodes_03_better": 74
+    }
+  }
+}

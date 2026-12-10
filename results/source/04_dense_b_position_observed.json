@@ -1,0 +1,37 @@
+{
+  "type": "actual observed latent diagnostic; not future prediction performance",
+  "selected_lambda": 0.001,
+  "validation_selection": [
+    {
+      "lambda": 0,
+      "validation_l2": 2.944390924976851
+    },
+    {
+      "lambda": 0.0001,
+      "validation_l2": 0.8738329873953675
+    },
+    {
+      "lambda": 0.001,
+      "validation_l2": 0.8268173251265932
+    },
+    {
+      "lambda": 0.01,
+      "validation_l2": 0.8557257220842875
+    },
+    {
+      "lambda": 0.1,
+      "validation_l2": 0.8701477178001573
+    },
+    {
+      "lambda": 1,
+      "validation_l2": 0.885381518662185
+    }
+  ],
+  "test_mean_l2": 0.8252133558724487,
+  "constant_mean_l2": 0.9232066225285996,
+  "episode_counts": {
+    "probe_train": 208,
+    "probe_val": 72,
+    "test": 156
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "input_groups": {
+    "03_control_position": {
+      "experiment_folder": "control-full-001",
+      "inference_checkpoint_sha256": "4f1fc777e950cd30429fb25ea5fb9c445fdb9b9444d502ecdde3c623be7e40f2",
+      "original_input_sha256": {
+        "metrics": "fc3157d3d60d5f620b2f463d0ab3789a1bd478f452f5e5f842fbad9cd527f1e9",
+        "training": "f0e16ab251e241c3a70eed9b0fdb0099a96328b88f269d6f5f7baf0da5166240",
+        "provenance": "10e8f9870baca27efd5e9481869c3e0fe827254fc07bfc88fdbc4737a2ea188c",
+        "observed": "29f773c38e61b691c1eee78e6f8df0312bc36a8577790bfbc42a8e3fe988179f",
+        "predictions": "f0273fd4fa9b762b2fb7bd208cc9166ee9eb9a6199f0347f8d23fd6d0170a7c6"
+      }
+    },
+    "04_dense_b_position": {
+      "experiment_folder": "full-001",
+      "inference_checkpoint_sha256": "59559540b12dc949322169ca6701284fb86dc6567f9aa83bfb8941a0a42a2399",
+      "original_input_sha256": {
+        "metrics": "0807ba11bc7556e348dff6add32a2c5fd879e69647f43860d4e65eedbdb55e19",
+        "training": "00daaad81f1527497246723cc38f2b09df5c36e63aae01aa693c4374167026aa",
+        "provenance": "448490b82034aa7881e5ab2a6427cacebc3a8de2dd19a0dc7076f440f960c14b",
+        "observed": "27a20550701047b96e7b0c9ca730d5384f98a781567d75db5b7bbe726d6fe297",
+        "predictions": "a2d5a86c4a9e5ce4b3170896b2a4e3efbe3bd511ad63f90428dd8d5e6d4d4ff3"
+      }
+    }
+  },
+  "prior_results": "docs/vjepa-seed42-paired-comparison.json",
+  "prior_results_sha256": "e3d3f7b97945694049a5d2f8e9d12505740196e72203f04d6920c88d10eeb4d2",
+  "notes": [
+    "01/02 are teammate-reported aggregates, not recreated from episode predictions.",
+    "03/04 were checked against 156 matched episodes, 51 horizons, original metrics and prediction errors.",
+    "All committed result JSON files have local machine paths redacted.",
+    "Actual original checkpoint weights and NPZ predictions are not distributed.",
+    "Only 03 vs 04 has a recomputed paired CI in this output, not 01 vs 03 or 02 vs 04."
+  ],
+  "generated_sha256": {
+    "results/comparison/four_methods_summary.csv": "e2179975d91a993791fe20c055731698292d70db2b0e6de76114f8a3db542fe9",
+    "results/comparison/observed_diagnostic_summary.json": "41e5a3328fec7f670c96840bb1b0539d0e00b4028df1b068c78846744c69fa70",
+    "results/comparison/position_horizon_curves.csv": "9d2c4fe17c69499b87284aeb98ab4134154a2ab5e570fb2c9b20654c9f6fd607",
+    "results/comparison/position_paired_bootstrap.json": "07c194a39088445433014ce81070bc3ff288a558ddfc7f7ed3afe3252216f495",
+    "results/source/03_control_position_metrics.json": "736895be99e83d9a67acef9436855b33af2e7e01d4f2c0cfa26d53860815da54",
+    "results/source/03_control_position_observed.json": "29f773c38e61b691c1eee78e6f8df0312bc36a8577790bfbc42a8e3fe988179f",
+    "results/source/03_control_position_provenance.json": "b6f5d7525475ecd0329ecc6bbf832f6e196a9ceb275a8787700293c53c27c20e",
+    "results/source/03_control_position_training.json": "f0e16ab251e241c3a70eed9b0fdb0099a96328b88f269d6f5f7baf0da5166240",
+    "results/source/04_dense_b_position_metrics.json": "7d4b916791935e5264615f353a2d4a788e5bd540d64c97abd57c3919d6904871",
+    "results/source/04_dense_b_position_observed.json": "27a20550701047b96e7b0c9ca730d5384f98a781567d75db5b7bbe726d6fe297",
+    "results/source/04_dense_b_position_provenance.json": "2584136ef23cc60b4c0a3b0ac545a040d53e053682dcbf98ae8850c970350d94",
+    "results/source/04_dense_b_position_training.json": "00daaad81f1527497246723cc38f2b09df5c36e63aae01aa693c4374167026aa",
+    "results/source/vjepa_original_comparison.json": "f2d016f32b5051ce58ceafbfe3fca0854384ff360510a3519552f132318a93b2",
+    "figures/four_methods_comparison.png": "b3636e88d3877253717ad4d11a8119ae7324c479f5117ef65e1d846f226a8b75",
+    "figures/position_error_curve_03_04.png": "47a9d0e2262960c82ee32be50938a5fe21ded24aa610d648377f84f2fc7daa0f"
+  }
+}
