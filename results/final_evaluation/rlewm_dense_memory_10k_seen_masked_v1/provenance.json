@@ -1,0 +1,25 @@
+{
+  "source": "runs/ego_clear_sighting_seen_masked_t30_fixed_v1",
+  "source_hashes": {
+    "segments": "f25c5fcd0679465e82d9ba950918d70a15c91280b498bf0d39e9c0742391acf9",
+    "checkpoint": "b16a46c7dd05dbbdb60b73cfdf50dd3a02dc6695c6a2f7296bac4c4f863b996a"
+  },
+  "checkpoint": "runs/rlewm_dense_memory_10k_v1/checkpoints/update_10000.pt",
+  "mask": {
+    "type": "red-pixel-heuristic-inpaint-nearest",
+    "dilation": 2,
+    "all_observed_prefix_frames_masked": true,
+    "same_observation_end_and_actions_and_probe": true,
+    "review_examples": 18
+  },
+  "probe": "per-horizon standardized ridge; Seen train/validation only; same weights for paired test",
+  "alphas": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "h0_hidden": "after observed transitions; last RGB enters GRU in H1 update"
+}

@@ -1,0 +1,130 @@
+{
+  "completed": 30,
+  "bootstrap": 50000,
+  "comparison": {
+    "full20": {
+      "success": {
+        "reference": 0.3333333333333333,
+        "continuous_reset3": 0.1,
+        "improvement_reference": 0.23333333333333334,
+        "ci95": [
+          0.03333333333333333,
+          0.43333333333333335
+        ],
+        "reference_only": 9,
+        "continuous_only": 2,
+        "exact_mcnemar_p": 0.0654296875
+      },
+      "final_distance": {
+        "reference": 2.1679043741531303,
+        "continuous_reset3": 2.6509249384501437,
+        "improvement_reference": 0.483020564297013,
+        "ci95": [
+          -0.43620082139347394,
+          1.360429624101053
+        ]
+      },
+      "min_distance": {
+        "reference": 1.270107396093017,
+        "continuous_reset3": 1.4813748928731767,
+        "improvement_reference": 0.21126749678015966,
+        "ci95": [
+          -0.09392156693604789,
+          0.5087834178593257
+        ]
+      },
+      "reacquired": {
+        "reference": 0.6333333333333333,
+        "continuous_reset3": 0.5,
+        "improvement_reference": 0.13333333333333333,
+        "ci95": [
+          -0.1,
+          0.36666666666666664
+        ],
+        "reference_only": 9,
+        "continuous_only": 5,
+        "exact_mcnemar_p": 0.4239501953125
+      },
+      "path_length": {
+        "reference": 5.203268294060939,
+        "continuous_reset3": 5.282740908776976,
+        "improvement_reference": 0.07947261471603824,
+        "ci95": [
+          -0.9467385562642311,
+          1.057803363200956
+        ]
+      },
+      "steps": {
+        "reference": 160.0,
+        "continuous_reset3": 192.46666666666667,
+        "improvement_reference": 32.46666666666667,
+        "ci95": [
+          10.766666666666667,
+          56.13333333333333
+        ]
+      }
+    },
+    "reset3": {
+      "success": {
+        "reference": 0.36666666666666664,
+        "continuous_reset3": 0.1,
+        "improvement_reference": 0.26666666666666666,
+        "ci95": [
+          0.1,
+          0.4666666666666667
+        ],
+        "reference_only": 9,
+        "continuous_only": 1,
+        "exact_mcnemar_p": 0.021484375
+      },
+      "final_distance": {
+        "reference": 2.4734083205390407,
+        "continuous_reset3": 2.6509249384501437,
+        "improvement_reference": 0.17751661791110335,
+        "ci95": [
+          -0.7714504021963953,
+          1.0630590053081719
+        ]
+      },
+      "min_distance": {
+        "reference": 1.1038933007183427,
+        "continuous_reset3": 1.4813748928731767,
+        "improvement_reference": 0.37748159215483407,
+        "ci95": [
+          0.09580458932309012,
+          0.6512892508019077
+        ]
+      },
+      "reacquired": {
+        "reference": 0.6666666666666666,
+        "continuous_reset3": 0.5,
+        "improvement_reference": 0.16666666666666666,
+        "ci95": [
+          -0.06666666666666667,
+          0.4
+        ],
+        "reference_only": 9,
+        "continuous_only": 4,
+        "exact_mcnemar_p": 0.266845703125
+      },
+      "path_length": {
+        "reference": 5.948513623671177,
+        "continuous_reset3": 5.282740908776976,
+        "improvement_reference": -0.6657727148941996,
+        "ci95": [
+          -1.7342870178752785,
+          0.28999275556381215
+        ]
+      },
+      "steps": {
+        "reference": 158.7,
+        "continuous_reset3": 192.46666666666667,
+        "improvement_reference": 33.766666666666666,
+        "ci95": [
+          11.5,
+          58.733333333333334
+        ]
+      }
+    }
+  }
+}

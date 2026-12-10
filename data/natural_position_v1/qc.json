@@ -1,0 +1,169 @@
+{
+  "config": {
+    "splits": "runs/rlewm_belief_motion_10step/splits.json",
+    "out": "data/natural_position_v1",
+    "seed": 42,
+    "min_gap": 20,
+    "hidden_gap": 5,
+    "distance_caliper": 1.0,
+    "episode_unseen": false,
+    "max_episodes": 0
+  },
+  "splits_sha256": "f51d4cb6246f5d6dfbbf25e70f18ea45e0d0a94f6bfbb46f899572944b59632e",
+  "event_counts": {
+    "probe_train": 2547,
+    "probe_val": 924,
+    "test": 1663
+  },
+  "qc": {
+    "probe_train:1": {
+      "segments": 2411,
+      "episodes": 300,
+      "obs_len": {
+        "1": 123,
+        "2": 125,
+        "3": 134,
+        "4": 123,
+        "5": 108,
+        "6": 129,
+        "7": 136,
+        "8": 112,
+        "9": 119,
+        "10": 108,
+        "11": 102,
+        "12": 124,
+        "13": 107,
+        "14": 128,
+        "15": 142,
+        "16": 110,
+        "17": 109,
+        "18": 122,
+        "19": 127,
+        "20": 123
+      },
+      "mean_distance_h0": 2.3248161007364643,
+      "mean_distance_h50": 4.752088977283132,
+      "mean_future_distance": [
+        1.3539689011565514,
+        2.758169698926817,
+        3.9122039257066628,
+        4.543242257482795,
+        4.752088977283143
+      ],
+      "episode_prefix_all_hidden": 0,
+      "prior_confirmed_seen": 2191
+    },
+    "probe_val:1": {
+      "segments": 874,
+      "episodes": 100,
+      "obs_len": {
+        "1": 38,
+        "2": 41,
+        "3": 42,
+        "4": 42,
+        "5": 52,
+        "6": 55,
+        "7": 35,
+        "8": 42,
+        "9": 46,
+        "10": 38,
+        "11": 45,
+        "12": 45,
+        "13": 37,
+        "14": 46,
+        "15": 45,
+        "16": 49,
+        "17": 46,
+        "18": 45,
+        "19": 38,
+        "20": 47
+      },
+      "mean_distance_h0": 2.3137888535948923,
+      "mean_distance_h50": 4.337373918670125,
+      "mean_future_distance": [
+        1.294196048373612,
+        2.714445099406538,
+        3.814369089881057,
+        4.309254798109028,
+        4.3373739186701314
+      ],
+      "episode_prefix_all_hidden": 0,
+      "prior_confirmed_seen": 804
+    },
+    "test:0": {
+      "segments": 1517,
+      "episodes": 199,
+      "obs_len": {
+        "1": 79,
+        "2": 89,
+        "3": 98,
+        "4": 77,
+        "5": 89,
+        "6": 70,
+        "7": 72,
+        "8": 78,
+        "9": 70,
+        "10": 82,
+        "11": 68,
+        "12": 65,
+        "13": 83,
+        "14": 79,
+        "15": 77,
+        "16": 69,
+        "17": 69,
+        "18": 74,
+        "19": 71,
+        "20": 58
+      },
+      "mean_distance_h0": 2.3869164643833014,
+      "mean_distance_h50": 4.395231119339257,
+      "mean_future_distance": [
+        2.9956260598306397,
+        3.7616672271617353,
+        4.2069302202978465,
+        4.388033331687122,
+        4.3952311193392575
+      ],
+      "episode_prefix_all_hidden": 25,
+      "prior_confirmed_seen": 1472
+    },
+    "test:1": {
+      "segments": 1517,
+      "episodes": 199,
+      "obs_len": {
+        "1": 79,
+        "2": 89,
+        "3": 98,
+        "4": 77,
+        "5": 89,
+        "6": 70,
+        "7": 72,
+        "8": 78,
+        "9": 70,
+        "10": 82,
+        "11": 68,
+        "12": 65,
+        "13": 83,
+        "14": 79,
+        "15": 77,
+        "16": 69,
+        "17": 69,
+        "18": 74,
+        "19": 71,
+        "20": 58
+      },
+      "mean_distance_h0": 2.2788715757985853,
+      "mean_distance_h50": 4.500214946234567,
+      "mean_future_distance": [
+        1.2950722290860082,
+        2.6082507586539485,
+        3.6859283751479377,
+        4.292629038812049,
+        4.500214946234567
+      ],
+      "episode_prefix_all_hidden": 0,
+      "prior_confirmed_seen": 1384
+    }
+  },
+  "warning": "Automatic heuristic candidates, not human-reviewed; episode history outside observation is not provided to model. Test pairs match H0 distance only within caliper."
+}

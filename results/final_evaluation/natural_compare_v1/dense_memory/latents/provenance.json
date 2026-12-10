@@ -1,0 +1,22 @@
+{
+  "checkpoint": "runs/rlewm_dense_memory_10k_v1/checkpoints/update_10000.pt",
+  "checkpoint_sha256": "b16a46c7dd05dbbdb60b73cfdf50dd3a02dc6695c6a2f7296bac4c4f863b996a",
+  "manifest_sha256": "bd706c2e2f3be129e6f510820fd471f6d0f2262ad33cc60e9bbbdd07f379f5e9",
+  "splits_sha256": "f51d4cb6246f5d6dfbbf25e70f18ea45e0d0a94f6bfbb46f899572944b59632e",
+  "replay_max_abs": {
+    "3": 0.0,
+    "10": 0.0,
+    "20": 0.0
+  },
+  "horizons": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "input": "observed RGB + recorded actions only; no length/label/GT as model inputs",
+  "hidden_h0": "state before first blind transition; zero for 1 frame",
+  "subset": "obs_len>=3; exactly aligned with LeWM"
+}

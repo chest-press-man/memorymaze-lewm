@@ -1,0 +1,17 @@
+{
+  "source": "runs/navigation_test30_v1",
+  "settings": {
+    "out": "runs/navigation_test30_v1",
+    "episodes": 30,
+    "seed": 11000,
+    "max_seeds": 1000,
+    "prefix_limit": 300,
+    "delay": 10,
+    "steps": 200,
+    "candidates": 64,
+    "horizon": 10,
+    "radius": 0.5
+  },
+  "method": "dense_latent_reset3",
+  "initial_frames": 3
+}

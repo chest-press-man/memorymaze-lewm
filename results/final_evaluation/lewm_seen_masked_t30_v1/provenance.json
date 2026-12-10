@@ -1,0 +1,17 @@
+{
+  "checkpoint": "artifacts/baseline500_v2/inference.pt",
+  "checkpoint_hash": "55ccdf3d4d4530a3eca1eea4df2a98bd001e3824c0cc37d5154a0a735b0ef907",
+  "segments": "data/clear_sighting_v1/threshold_30.json",
+  "segments_hash": "f25c5fcd0679465e82d9ba950918d70a15c91280b498bf0d39e9c0742391acf9",
+  "factory": null,
+  "context": "last three observed frames at common clear_seen_frame; original recurrent model uses full observed prefix",
+  "mask": {
+    "type": "red-pixel-heuristic-inpaint-nearest",
+    "dilation": 2,
+    "all_observed_prefix_frames_masked": true,
+    "same_observation_end_and_actions_and_probe": true,
+    "review_examples": 18
+  },
+  "probe": "same horizon-specific ridge as diagnose_seen_masked_hidden",
+  "last3_modified": 444
+}

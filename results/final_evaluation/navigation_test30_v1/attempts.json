@@ -1,0 +1,562 @@
+[
+  {
+    "seed": 11000,
+    "accepted": false
+  },
+  {
+    "seed": 11001,
+    "accepted": false
+  },
+  {
+    "seed": 11002,
+    "accepted": false
+  },
+  {
+    "seed": 11003,
+    "accepted": false
+  },
+  {
+    "seed": 11004,
+    "accepted": false
+  },
+  {
+    "seed": 11005,
+    "accepted": false
+  },
+  {
+    "seed": 11006,
+    "accepted": false
+  },
+  {
+    "seed": 11007,
+    "accepted": true
+  },
+  {
+    "seed": 11008,
+    "accepted": false
+  },
+  {
+    "seed": 11009,
+    "accepted": false
+  },
+  {
+    "seed": 11010,
+    "accepted": true
+  },
+  {
+    "seed": 11011,
+    "accepted": false
+  },
+  {
+    "seed": 11012,
+    "accepted": false
+  },
+  {
+    "seed": 11013,
+    "accepted": true
+  },
+  {
+    "seed": 11014,
+    "accepted": false
+  },
+  {
+    "seed": 11015,
+    "accepted": false
+  },
+  {
+    "seed": 11016,
+    "accepted": false
+  },
+  {
+    "seed": 11017,
+    "accepted": false
+  },
+  {
+    "seed": 11018,
+    "accepted": false
+  },
+  {
+    "seed": 11019,
+    "accepted": true
+  },
+  {
+    "seed": 11020,
+    "accepted": false
+  },
+  {
+    "seed": 11021,
+    "accepted": false
+  },
+  {
+    "seed": 11022,
+    "accepted": true
+  },
+  {
+    "seed": 11023,
+    "accepted": false
+  },
+  {
+    "seed": 11024,
+    "accepted": false
+  },
+  {
+    "seed": 11025,
+    "accepted": false
+  },
+  {
+    "seed": 11026,
+    "accepted": false
+  },
+  {
+    "seed": 11027,
+    "accepted": false
+  },
+  {
+    "seed": 11028,
+    "accepted": false
+  },
+  {
+    "seed": 11029,
+    "accepted": false
+  },
+  {
+    "seed": 11030,
+    "accepted": false
+  },
+  {
+    "seed": 11031,
+    "accepted": false
+  },
+  {
+    "seed": 11032,
+    "accepted": false
+  },
+  {
+    "seed": 11033,
+    "accepted": false
+  },
+  {
+    "seed": 11034,
+    "accepted": false
+  },
+  {
+    "seed": 11035,
+    "accepted": true
+  },
+  {
+    "seed": 11036,
+    "accepted": false
+  },
+  {
+    "seed": 11037,
+    "accepted": true
+  },
+  {
+    "seed": 11038,
+    "accepted": false
+  },
+  {
+    "seed": 11039,
+    "accepted": false
+  },
+  {
+    "seed": 11040,
+    "accepted": false
+  },
+  {
+    "seed": 11041,
+    "accepted": false
+  },
+  {
+    "seed": 11042,
+    "accepted": false
+  },
+  {
+    "seed": 11043,
+    "accepted": false
+  },
+  {
+    "seed": 11044,
+    "accepted": false
+  },
+  {
+    "seed": 11045,
+    "accepted": true
+  },
+  {
+    "seed": 11046,
+    "accepted": false
+  },
+  {
+    "seed": 11047,
+    "accepted": false
+  },
+  {
+    "seed": 11048,
+    "accepted": false
+  },
+  {
+    "seed": 11049,
+    "accepted": true
+  },
+  {
+    "seed": 11050,
+    "accepted": false
+  },
+  {
+    "seed": 11051,
+    "accepted": false
+  },
+  {
+    "seed": 11052,
+    "accepted": false
+  },
+  {
+    "seed": 11053,
+    "accepted": false
+  },
+  {
+    "seed": 11054,
+    "accepted": false
+  },
+  {
+    "seed": 11055,
+    "accepted": true
+  },
+  {
+    "seed": 11056,
+    "accepted": false
+  },
+  {
+    "seed": 11057,
+    "accepted": false
+  },
+  {
+    "seed": 11058,
+    "accepted": true
+  },
+  {
+    "seed": 11059,
+    "accepted": false
+  },
+  {
+    "seed": 11060,
+    "accepted": false
+  },
+  {
+    "seed": 11061,
+    "accepted": false
+  },
+  {
+    "seed": 11062,
+    "accepted": false
+  },
+  {
+    "seed": 11063,
+    "accepted": false
+  },
+  {
+    "seed": 11064,
+    "accepted": false
+  },
+  {
+    "seed": 11065,
+    "accepted": false
+  },
+  {
+    "seed": 11066,
+    "accepted": false
+  },
+  {
+    "seed": 11067,
+    "accepted": false
+  },
+  {
+    "seed": 11068,
+    "accepted": false
+  },
+  {
+    "seed": 11069,
+    "accepted": true
+  },
+  {
+    "seed": 11070,
+    "accepted": true
+  },
+  {
+    "seed": 11071,
+    "accepted": false
+  },
+  {
+    "seed": 11072,
+    "accepted": false
+  },
+  {
+    "seed": 11073,
+    "accepted": false
+  },
+  {
+    "seed": 11074,
+    "accepted": false
+  },
+  {
+    "seed": 11075,
+    "accepted": false
+  },
+  {
+    "seed": 11076,
+    "accepted": true
+  },
+  {
+    "seed": 11077,
+    "accepted": true
+  },
+  {
+    "seed": 11078,
+    "accepted": false
+  },
+  {
+    "seed": 11079,
+    "accepted": true
+  },
+  {
+    "seed": 11080,
+    "accepted": false
+  },
+  {
+    "seed": 11081,
+    "accepted": false
+  },
+  {
+    "seed": 11082,
+    "accepted": false
+  },
+  {
+    "seed": 11083,
+    "accepted": false
+  },
+  {
+    "seed": 11084,
+    "accepted": false
+  },
+  {
+    "seed": 11085,
+    "accepted": false
+  },
+  {
+    "seed": 11086,
+    "accepted": true
+  },
+  {
+    "seed": 11087,
+    "accepted": false
+  },
+  {
+    "seed": 11088,
+    "accepted": false
+  },
+  {
+    "seed": 11089,
+    "accepted": false
+  },
+  {
+    "seed": 11090,
+    "accepted": false
+  },
+  {
+    "seed": 11091,
+    "accepted": false
+  },
+  {
+    "seed": 11092,
+    "accepted": false
+  },
+  {
+    "seed": 11093,
+    "accepted": false
+  },
+  {
+    "seed": 11094,
+    "accepted": false
+  },
+  {
+    "seed": 11095,
+    "accepted": false
+  },
+  {
+    "seed": 11096,
+    "accepted": false
+  },
+  {
+    "seed": 11097,
+    "accepted": false
+  },
+  {
+    "seed": 11098,
+    "accepted": false
+  },
+  {
+    "seed": 11099,
+    "accepted": false
+  },
+  {
+    "seed": 11100,
+    "accepted": false
+  },
+  {
+    "seed": 11101,
+    "accepted": true
+  },
+  {
+    "seed": 11102,
+    "accepted": true
+  },
+  {
+    "seed": 11103,
+    "accepted": false
+  },
+  {
+    "seed": 11104,
+    "accepted": false
+  },
+  {
+    "seed": 11105,
+    "accepted": false
+  },
+  {
+    "seed": 11106,
+    "accepted": false
+  },
+  {
+    "seed": 11107,
+    "accepted": true
+  },
+  {
+    "seed": 11108,
+    "accepted": false
+  },
+  {
+    "seed": 11109,
+    "accepted": true
+  },
+  {
+    "seed": 11110,
+    "accepted": false
+  },
+  {
+    "seed": 11111,
+    "accepted": true
+  },
+  {
+    "seed": 11112,
+    "accepted": true
+  },
+  {
+    "seed": 11113,
+    "accepted": true
+  },
+  {
+    "seed": 11114,
+    "accepted": false
+  },
+  {
+    "seed": 11115,
+    "accepted": false
+  },
+  {
+    "seed": 11116,
+    "accepted": false
+  },
+  {
+    "seed": 11117,
+    "accepted": true
+  },
+  {
+    "seed": 11118,
+    "accepted": false
+  },
+  {
+    "seed": 11119,
+    "accepted": false
+  },
+  {
+    "seed": 11120,
+    "accepted": false
+  },
+  {
+    "seed": 11121,
+    "accepted": false
+  },
+  {
+    "seed": 11122,
+    "accepted": false
+  },
+  {
+    "seed": 11123,
+    "accepted": false
+  },
+  {
+    "seed": 11124,
+    "accepted": true
+  },
+  {
+    "seed": 11125,
+    "accepted": true
+  },
+  {
+    "seed": 11126,
+    "accepted": false
+  },
+  {
+    "seed": 11127,
+    "accepted": false
+  },
+  {
+    "seed": 11128,
+    "accepted": false
+  },
+  {
+    "seed": 11129,
+    "accepted": false
+  },
+  {
+    "seed": 11130,
+    "accepted": false
+  },
+  {
+    "seed": 11131,
+    "accepted": false
+  },
+  {
+    "seed": 11132,
+    "accepted": false
+  },
+  {
+    "seed": 11133,
+    "accepted": true
+  },
+  {
+    "seed": 11134,
+    "accepted": false
+  },
+  {
+    "seed": 11135,
+    "accepted": true
+  },
+  {
+    "seed": 11136,
+    "accepted": false
+  },
+  {
+    "seed": 11137,
+    "accepted": false
+  },
+  {
+    "seed": 11138,
+    "accepted": false
+  },
+  {
+    "seed": 11139,
+    "accepted": true
+  }
+]

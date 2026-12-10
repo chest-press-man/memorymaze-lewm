@@ -1,0 +1,51 @@
+{
+  "requested": 30,
+  "completed": 30,
+  "results": [
+    {
+      "method": "random",
+      "n": 30,
+      "success_rate": 0.03333333333333333,
+      "mean_steps_success": 10.0,
+      "mean_final_distance": 2.547380031528962,
+      "mean_min_distance": 1.6921782660599134,
+      "reacquisition_rate": 0.36666666666666664
+    },
+    {
+      "method": "lewm_latent",
+      "n": 30,
+      "success_rate": 0.06666666666666667,
+      "mean_steps_success": 66.5,
+      "mean_final_distance": 2.581208206626214,
+      "mean_min_distance": 1.6590253868969471,
+      "reacquisition_rate": 0.36666666666666664
+    },
+    {
+      "method": "dense_latent",
+      "n": 30,
+      "success_rate": 0.3333333333333333,
+      "mean_steps_success": 80.0,
+      "mean_final_distance": 2.1679043741531303,
+      "mean_min_distance": 1.270107396093017,
+      "reacquisition_rate": 0.6333333333333333
+    },
+    {
+      "method": "dense_hidden",
+      "n": 30,
+      "success_rate": 0.13333333333333333,
+      "mean_steps_success": 84.5,
+      "mean_final_distance": 2.7537270887044163,
+      "mean_min_distance": 1.4722190368161476,
+      "reacquisition_rate": 0.43333333333333335
+    },
+    {
+      "method": "dense_hidden_reset3",
+      "n": 30,
+      "success_rate": 0.1,
+      "mean_steps_success": 54.666666666666664,
+      "mean_final_distance": 2.844801884723752,
+      "mean_min_distance": 1.473940735468832,
+      "reacquisition_rate": 0.5333333333333333
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "experiment": "paired_clear_sighting_seen_vs_red_pixel_masked",
+  "warning": "heuristic red object mask, nearest-neighbor fill alters RGB distribution; unseen target visual masks are not authoritative; candidate sightings not fully human-reviewed",
+  "segments": "data/clear_sighting_v1/threshold_30.json",
+  "seen_run": "runs/ego_clear_sighting_t30_v1",
+  "checkpoint": "runs/rlewm_belief_motion_10step/checkpoints/best.pt",
+  "source_hashes": {
+    "segments": "f25c5fcd0679465e82d9ba950918d70a15c91280b498bf0d39e9c0742391acf9",
+    "checkpoint": "249b301ab0d74d2d5c696a67357a3a9a6464755393df074eb9ed4ef5a335df2b",
+    "probe": "6d1bfecd8fbaaf609dfb452094ded1d9d250ab708eb5f3371aa86278bb6f56e7"
+  },
+  "mask": {
+    "type": "red-pixel-heuristic-inpaint-nearest",
+    "dilation": 2,
+    "all_observed_prefix_frames_masked": true,
+    "same_observation_end_and_actions_and_probe": true,
+    "review_examples": 18
+  },
+  "n_segments": 444,
+  "n_episodes": 168,
+  "n_rows": 2220,
+  "seen_replay_check_max_abs_latent_diff": 0.0,
+  "reproduced_saved_probe_max_abs_diff": 0.0,
+  "mean_seen_l2": 2.383076786779929,
+  "mean_masked_l2": 2.470076620271487,
+  "mean_delta_masked_minus_seen": 0.08699983349155785,
+  "delta_episode_bootstrap_95ci": {
+    "overall": [
+      0.06618038007385678,
+      0.10977987382434841
+    ],
+    "0": [
+      0.3356694795198123,
+      0.5275012630677225
+    ],
+    "10": [
+      -0.01282725400363137,
+      0.0387255818231254
+    ],
+    "20": [
+      -0.021754856368478775,
+      0.012312820497647087
+    ],
+    "30": [
+      -0.01073241533847531,
+      0.0017504997795062152
+    ],
+    "50": [
+      0.0001581941193544903,
+      0.003050700588991582
+    ]
+  },
+  "seen_by_horizon": {
+    "0": {
+      "n": 444,
+      "mean_l2": 1.160982850754654
+    },
+    "10": {
+      "n": 444,
+      "mean_l2": 2.1933950436618006
+    },
+    "20": {
+      "n": 444,
+      "mean_l2": 2.085066479464367
+    },
+    "30": {
+      "n": 444,
+      "mean_l2": 2.5555245544340495
+    },
+    "50": {
+      "n": 444,
+      "mean_l2": 3.9204150055847746
+    }
+  },
+  "masked_by_horizon": {
+    "0": {
+      "n": 444,
+      "mean_l2": 1.592713417781251
+    },
+    "10": {
+      "n": 444,
+      "mean_l2": 2.205939952821876
+    },
+    "20": {
+      "n": 444,
+      "mean_l2": 2.0785596583462627
+    },
+    "30": {
+      "n": 444,
+      "mean_l2": 2.551079062729613
+    },
+    "50": {
+      "n": 444,
+      "mean_l2": 3.922091009678432
+    }
+  },
+  "delta_by_horizon": {
+    "0": {
+      "n": 444,
+      "mean_delta": 0.43173056702659673,
+      "bootstrap_95ci": [
+        0.3356694795198123,
+        0.5275012630677225
+      ]
+    },
+    "10": {
+      "n": 444,
+      "mean_delta": 0.012544909160075135,
+      "bootstrap_95ci": [
+        -0.01282725400363137,
+        0.0387255818231254
+      ]
+    },
+    "20": {
+      "n": 444,
+      "mean_delta": -0.006506821118104587,
+      "bootstrap_95ci": [
+        -0.021754856368478775,
+        0.012312820497647087
+      ]
+    },
+    "30": {
+      "n": 444,
+      "mean_delta": -0.00444549170443537,
+      "bootstrap_95ci": [
+        -0.01073241533847531,
+        0.0017504997795062152
+      ]
+    },
+    "50": {
+      "n": 444,
+      "mean_delta": 0.0016760040936573321,
+      "bootstrap_95ci": [
+        0.0001581941193544903,
+        0.003050700588991582
+      ]
+    }
+  },
+  "mask_edit_summary": {
+    "total_modified_pixels": 172379,
+    "total_frames_modified": 1567,
+    "total_red_pixels_remaining": 0
+  }
+}

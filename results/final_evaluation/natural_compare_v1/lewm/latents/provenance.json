@@ -1,0 +1,30 @@
+{
+  "checkpoint": "artifacts/baseline500_v2/inference.pt",
+  "checkpoint_sha256": "55ccdf3d4d4530a3eca1eea4df2a98bd001e3824c0cc37d5154a0a735b0ef907",
+  "manifest_sha256": "bd706c2e2f3be129e6f510820fd471f6d0f2262ad33cc60e9bbbdd07f379f5e9",
+  "splits_sha256": "f51d4cb6246f5d6dfbbf25e70f18ea45e0d0a94f6bfbb46f899572944b59632e",
+  "tested_shapes": {
+    "3": [
+      51,
+      192
+    ],
+    "10": [
+      51,
+      192
+    ],
+    "20": [
+      51,
+      192
+    ]
+  },
+  "horizons": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "input": "observed RGB + recorded actions only; no length/label/GT as model inputs",
+  "observation_policy": "last 3 frames, original obs_len>=3"
+}

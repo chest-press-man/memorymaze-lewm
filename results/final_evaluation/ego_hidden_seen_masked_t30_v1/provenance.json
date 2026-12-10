@@ -1,0 +1,25 @@
+{
+  "source": "runs/ego_clear_sighting_seen_masked_t30_fixed_v1",
+  "source_hashes": {
+    "segments": "f25c5fcd0679465e82d9ba950918d70a15c91280b498bf0d39e9c0742391acf9",
+    "checkpoint": "249b301ab0d74d2d5c696a67357a3a9a6464755393df074eb9ed4ef5a335df2b",
+    "probe": "6d1bfecd8fbaaf609dfb452094ded1d9d250ab708eb5f3371aa86278bb6f56e7"
+  },
+  "mask": {
+    "type": "red-pixel-heuristic-inpaint-nearest",
+    "dilation": 2,
+    "all_observed_prefix_frames_masked": true,
+    "same_observation_end_and_actions_and_probe": true,
+    "review_examples": 18
+  },
+  "probe": "per-horizon standardized ridge; Seen train/validation only; same weights for paired test",
+  "alphas": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "h0_hidden": "after observed transitions; last RGB enters GRU in H1 update"
+}
