@@ -1,0 +1,32 @@
+{
+  "ours_hash": "249b301ab0d74d2d5c696a67357a3a9a6464755393df074eb9ed4ef5a335df2b",
+  "dense_hash": "b888d3213e8b4bb4e093ed5455baf24989f1d34c076d316d89c64ffc028f3f00",
+  "split_hash": "f51d4cb6246f5d6dfbbf25e70f18ea45e0d0a94f6bfbb46f899572944b59632e",
+  "config": {
+    "history": 12,
+    "image_size": 224,
+    "frameskip": 1,
+    "seed": 42,
+    "batch_size": 8,
+    "updates": 10000,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.001,
+    "sigreg_weight": 0.09,
+    "sigreg_projections": 1024,
+    "validate_every": 250,
+    "validation_batches": 0,
+    "validation_each_episode": true,
+    "threads": 3,
+    "device": "cuda",
+    "purpose": "dense_patch_memory",
+    "belief_hidden_dim": 1024,
+    "motion_weight": 0.1,
+    "motion_direction_weight": 1.0,
+    "memory_weight": 0.1,
+    "encoder_lr": 1e-05,
+    "head_lr": 5e-05
+  },
+  "amp_bf16": true,
+  "red_target": "RGB heuristic on last observed frame; 30 equivalent pixels; no object GT; 4x4 regional fusion",
+  "checkpoint_selection": "fixed update snapshots, not test-selected"
+}
